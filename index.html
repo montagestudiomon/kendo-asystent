@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>剣道 Asystent</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C8251A;
+  --rl:rgba(200,37,26,0.08);
+  --rm:rgba(200,37,26,0.22);
+  --gr:#4a9e56;
+  --grb:rgba(74,158,86,0.09);
+  --grm:rgba(74,158,86,0.28);
+  --ink:#1a1a1a;
+  --ink-m:#555;
+  --ink-l:#999;
+  --bg:#fafaf8;
+  --bg2:#f3f2ee;
+  --bg3:#ebe9e3;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.15);
+  --rad:8px;
+  --radl:12px;
+}
+html,body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.5}
+.topbar{display:flex;align-items:baseline;justify-content:space-between;padding:24px 36px 0;max-width:1200px;margin:0 auto}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;letter-spacing:0.04em;color:var(--ink)}
+.logo em{color:var(--red);font-style:normal}
+.dtxt{font-size:11px;color:var(--ink-l);letter-spacing:0.1em;text-transform:uppercase}
+nav{display:flex;padding:18px 36px 0;border-bottom:0.5px solid var(--border2);gap:2px;overflow-x:auto;max-width:1200px;margin:0 auto}
+.ni{padding:11px 16px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-l);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:color .15s;font-weight:400}
+.ni:hover{color:var(--ink)}.ni.on{color:var(--red);border-bottom-color:var(--red);font-weight:500}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 36px}
+.pn{display:none}.pn.on{display:block}
+.subnav{display:flex;gap:7px;margin-bottom:22px;flex-wrap:wrap}
+.sni{padding:7px 16px;border-radius:20px;font-size:12px;border:0.5px solid var(--border2);cursor:pointer;color:var(--ink-l);transition:all .15s;user-select:none;background:white}
+.sni:hover{border-color:var(--red);color:var(--red)}.sni.on{background:var(--red);color:#fff;border-color:var(--red)}
+label{font-size:11px;letter-spacing:0.11em;text-transform:uppercase;color:var(--ink-l);margin-bottom:7px;display:block}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 14px;border-radius:var(--rad);border:0.5px solid var(--border2);background:white;font-size:14px;color:var(--ink);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .18s}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--rl)}
+textarea{resize:vertical;min-height:80px;line-height:1.65}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--bg3);border-radius:2px;outline:none;border:none;box-shadow:none;padding:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--red);cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px var(--red)}
+.fr{display:flex;gap:13px}.fg{flex:1}
+.mb{margin-bottom:14px}.mb2{margin-bottom:24px}
+.card{background:white;border:0.5px solid var(--border2);border-radius:var(--radl);padding:22px 24px}
+.ct{font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:var(--ink-l);margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.sec{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-l);margin-bottom:13px}
+/* DAYS */
+.days{display:flex;gap:8px;margin-bottom:28px}
+.day{flex:1;border-radius:10px;padding:14px 5px;text-align:center;border:0.5px solid var(--border);background:white}
+.day .dn{font-size:10px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-l);margin-bottom:8px}
+.day .dot{width:8px;height:8px;border-radius:50%;background:var(--border2);margin:0 auto}
+.day .dt{font-size:9px;color:var(--ink-l);margin-top:6px}
+.day.done{background:var(--rl);border-color:var(--rm)}.day.done .dot{background:var(--red)}.day.done .dn{color:var(--red)}
+.day.today{border:1.5px solid var(--ink)}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.sc{background:var(--bg2);border-radius:var(--radl);padding:20px 22px}
+.sc .n{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--ink);line-height:1}
+.sc .l{font-size:10px;color:var(--ink-l);letter-spacing:0.07em;text-transform:uppercase;margin-top:5px}
+.sc .s{font-size:11px;color:var(--red);margin-top:3px}
+/* PROGRESS */
+.pb-wrap{margin-bottom:12px}.pb-row{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-m);margin-bottom:6px}
+.pb-track{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.pb-fill{height:100%;border-radius:2px;background:var(--red)}
+/* QUICK ACTIONS */
+.qa{display:flex;flex-direction:column;gap:9px}
+.qab{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:var(--rad);border:0.5px solid var(--border);background:var(--bg2);cursor:pointer;font-size:13px;color:var(--ink-m);text-align:left;width:100%;font-family:'DM Sans',sans-serif;transition:all .15s}
+.qab:hover{background:var(--rl);border-color:var(--rm);color:var(--ink)}
+/* TAGS */
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{padding:7px 16px;border-radius:22px;font-size:13px;border:0.5px solid var(--border2);cursor:pointer;color:var(--ink-m);transition:all .15s;user-select:none}
+.tag:hover{border-color:var(--red);color:var(--red)}.tag.on{background:var(--red);color:#fff;border-color:var(--red)}
+/* 3+1 */
+.g31{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.gi{display:flex;gap:9px;align-items:flex-start;background:var(--grb);border:0.5px solid var(--grm);border-radius:var(--rad);padding:11px 13px}
+.gn{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--gr);line-height:1.1;min-width:18px}
+.ri{display:flex;gap:9px;align-items:flex-start;background:var(--rl);border:0.5px solid var(--rm);border-radius:var(--rad);padding:11px 13px;height:100%}
+.rn{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--red);line-height:1.1;min-width:18px}
+.mi{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);width:100%;outline:none;resize:none;min-height:44px;line-height:1.6;padding:0}
+/* QUESTIONS */
+.qblock{background:var(--rl);border-left:3px solid var(--red);border-radius:0 var(--rad) var(--rad) 0;padding:18px 20px}
+.qi{margin-bottom:14px}.qi:last-child{margin-bottom:0}
+.qt{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:8px}
+/* MOOD */
+.mood-row{display:flex;gap:9px;margin-bottom:20px}
+.mdb{flex:1;padding:14px 6px;border-radius:var(--rad);text-align:center;border:0.5px solid var(--border2);cursor:pointer;font-size:12px;color:var(--ink-m);background:white;font-family:'DM Sans',sans-serif;transition:all .18s;user-select:none}
+.mdb:hover{border-color:var(--red)}.mdb.on{background:var(--red);color:#fff;border-color:var(--red)}
+.mico{font-size:18px;display:block;margin-bottom:5px}
+/* BUTTONS */
+.sr{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.bp{padding:12px 28px;background:var(--red);color:#fff;border:none;border-radius:var(--rad);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;transition:opacity .15s}
+.bp:hover{opacity:0.86}.bp:disabled{opacity:0.5;cursor:not-allowed}
+.bg{padding:12px 20px;background:transparent;color:var(--ink-m);border:0.5px solid var(--border2);border-radius:var(--rad);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+.bg:hover{background:var(--bg2)}
+/* AI BOX */
+.ai-box{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radl);padding:20px 22px;margin-top:16px}
+.ai-lbl{font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.ai-txt{font-size:14px;color:var(--ink);line-height:1.8;white-space:pre-wrap}
+.dot-ani{display:inline-flex;gap:3px;align-items:center}
+.dot-ani span{width:5px;height:5px;border-radius:50%;background:var(--red);animation:bl 1.2s infinite}
+.dot-ani span:nth-child(2){animation-delay:.2s}.dot-ani span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:0.2}40%{opacity:1}}
+/* HISTORY */
+.hist-card{background:white;border:0.5px solid var(--border2);border-radius:var(--radl);padding:18px 20px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.hist-card:hover{border-color:var(--rm)}.hist-card.exp{border-color:var(--red)}
+.hh{display:flex;justify-content:space-between;align-items:flex-start}
+.hdate{font-size:14px;font-weight:500}.hmeta{font-size:12px;color:var(--ink-l);margin-top:3px}
+.htags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.htag{padding:3px 10px;border-radius:12px;font-size:11px;background:var(--rl);color:var(--red);border:0.5px solid var(--rm)}
+.hbody{margin-top:14px;border-top:0.5px solid var(--border);padding-top:14px;display:none}
+.hbody.open{display:block}
+.hs{margin-bottom:12px}.hsl{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-l);margin-bottom:5px}
+.hsv{font-size:13px;color:var(--ink);line-height:1.65}
+/* EVENTS */
+.ev-item{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:0.5px solid var(--border)}
+.ev-item:last-child{border-bottom:none}
+.ev-badge{min-width:52px;text-align:center;padding:9px 5px;border-radius:var(--rad);background:var(--bg2);flex-shrink:0}
+.ev-d{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;line-height:1}
+.ev-m{font-size:9px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-l);margin-top:2px}
+.ev-pill{font-size:10px;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.ev-pill.u{background:var(--rl);color:var(--red)}.ev-pill.s{background:rgba(186,117,23,0.1);color:#9a6010}.ev-pill.l{background:var(--bg2);color:var(--ink-l)}
+/* MODAL */
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:white;border-radius:var(--radl);border:0.5px solid var(--border2);padding:28px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto}
+.modal-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:20px;color:var(--ink)}
+/* CYCLE */
+.cycle-blk{background:var(--bg2);border-radius:var(--rad);padding:16px 18px;margin-bottom:10px;border:0.5px solid var(--border)}
+.cy-name{font-size:14px;font-weight:500}.cy-dates{font-size:12px;color:var(--ink-l);margin-top:3px}
+.ph-pill{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;display:inline-block;margin:2px}
+.ph-pill.w{background:rgba(74,158,86,0.12);color:#2d7a38}.ph-pill.s{background:var(--rl);color:var(--red)}
+.ph-pill.sd{background:rgba(186,117,23,0.12);color:#9a6010}.ph-pill.t{background:rgba(24,95,165,0.1);color:#185fa5}
+/* OPP */
+.opp-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.opp-row:hover .opp-n{color:var(--red)}.opp-n{font-size:14px;font-weight:500;transition:color .15s}
+.opp-m{font-size:12px;color:var(--ink-l);margin-top:3px}
+/* STATS MINI */
+.sm4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:20px}
+.sm{background:var(--bg2);border-radius:var(--rad);padding:16px 18px}
+.sm .n{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;line-height:1}
+.sm .l{font-size:10px;color:var(--ink-l);letter-spacing:0.07em;text-transform:uppercase;margin-top:4px}
+/* WAZA CHART */
+.wc-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.wc-lbl{font-size:12px;color:var(--ink-m);min-width:120px}
+.wc-bw{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.wc-b{height:100%;border-radius:3px;background:var(--red)}
+.wc-c{font-size:11px;color:var(--ink-l);min-width:24px;text-align:right}
+.del-btn{font-size:11px;color:var(--ink-l);cursor:pointer;padding:3px 8px;border-radius:4px;border:0.5px solid var(--border2);background:transparent;font-family:'DM Sans',sans-serif}
+.del-btn:hover{color:var(--red);border-color:var(--rm)}
+.waza-note-card{background:white;border:0.5px solid var(--border2);border-left:3px solid var(--red);border-radius:var(--rad);overflow:hidden;animation:slideIn .18s ease}
+.waza-note-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--rl)}
+.waza-note-name{font-size:12px;font-weight:500;color:var(--red);letter-spacing:0.06em;text-transform:uppercase}
+.waza-note-body{padding:10px 12px}
+.waza-note-body textarea{border:none;background:var(--bg2);border-radius:var(--rad);font-size:13px;min-height:76px;padding:10px 12px;width:100%;resize:vertical;line-height:1.65;color:var(--ink);font-family:'DM Sans',sans-serif;outline:none;transition:background .15s}
+.waza-note-body textarea:focus{background:white;box-shadow:0 0 0 2px var(--rm)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.skill-row{display:grid;grid-template-columns:1fr 220px;gap:16px;align-items:center;padding:13px 0;border-bottom:0.5px solid var(--border)}
+.skill-row:last-child{border-bottom:none}
+.skill-name-input{border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;width:100%;padding:4px 0;border-bottom:0.5px solid transparent;transition:border-color .15s}
+.skill-name-input:focus{border-bottom-color:var(--red)}
+.skill-slider-wrap{display:flex;align-items:center;gap:10px}
+.skill-slider-wrap input[type=range]{flex:1}
+.skill-score{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--red);min-width:24px;text-align:center}
+.audyt-card{background:white;border:0.5px solid var(--border2);border-radius:var(--radl);padding:20px 22px;margin-bottom:12px}
+.audyt-date{font-size:12px;color:var(--ink-l);letter-spacing:0.06em;margin-bottom:14px}
+.audyt-bars{display:flex;flex-direction:column;gap:8px}
+.audyt-bar-row{display:grid;grid-template-columns:180px 1fr 32px;gap:10px;align-items:center}
+.audyt-bar-name{font-size:13px;color:var(--ink-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audyt-bar-track{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;position:relative}
+.audyt-bar-fill{height:100%;border-radius:3px;background:var(--red);transition:width .4s ease}
+.audyt-bar-fill.improved{background:var(--gr)}
+.audyt-bar-fill.same{background:#ba7517}
+.audyt-score{font-size:13px;font-weight:500;color:var(--ink-m);text-align:right}
+.audyt-delta{font-size:11px;font-weight:500}
+.audyt-delta.pos{color:var(--gr)}.audyt-delta.neg{color:var(--red)}.audyt-delta.neu{color:var(--ink-l)}
+
+/* Mental tiles */
+.mental-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}
+.mental-tile{background:white;border:0.5px solid var(--border2);border-radius:var(--radl);padding:24px 22px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+.mental-tile:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,37,26,0.1)}
+.mt-icon{font-size:22px;color:var(--red);margin-bottom:10px}
+.mt-name{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.mt-desc{font-size:13px;color:var(--ink-l);line-height:1.5}
+.module-back{font-size:12px;color:var(--ink-l);cursor:pointer;margin-bottom:18px;display:inline-flex;align-items:center;gap:6px;transition:color .15s}
+.module-back:hover{color:var(--red)}
+.module-header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.mh-icon{font-size:28px;color:var(--red);width:48px;height:48px;background:var(--rl);border-radius:var(--rad);display:flex;align-items:center;justify-content:center}
+.mh-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:2px}
+.mh-sub{font-size:13px;color:var(--ink-l)}
+/* Emotion grid */
+.emotion-grid{display:flex;flex-wrap:wrap;gap:8px}
+.emotion-btn{padding:8px 16px;border-radius:22px;font-size:13px;border:0.5px solid var(--border2);cursor:pointer;color:var(--ink-m);transition:all .15s;user-select:none;background:white}
+.emotion-btn:hover{border-color:var(--red);color:var(--red)}
+.emotion-btn.on{background:var(--red);color:white;border-color:var(--red)}
+/* Scenario grid */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.scenario-btn{padding:16px 10px;border-radius:var(--rad);border:0.5px solid var(--border2);cursor:pointer;text-align:center;font-size:12px;color:var(--ink-m);transition:all .15s;background:white;line-height:1.5;user-select:none}
+.scenario-btn:hover{border-color:var(--red);color:var(--red)}
+.scenario-btn.on{background:var(--rl);border-color:var(--red);color:var(--red)}
+.scenario-btn span{display:block;font-weight:500;margin-top:5px}
+/* Time buttons */
+.time-btn{padding:7px 18px;border-radius:22px;font-size:13px;border:0.5px solid var(--border2);cursor:pointer;color:var(--ink-m);transition:all .15s;user-select:none;background:white}
+.time-btn:hover{border-color:var(--red)}.time-btn.on{background:var(--red);color:white;border-color:var(--red)}
+/* Exercise area */
+.exercise-box{background:var(--bg2);border-radius:var(--radl);padding:22px 24px;margin-top:16px}
+.ex-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ink);margin-bottom:6px}
+.ex-sub{font-size:13px;color:var(--ink-l);margin-bottom:18px}
+.step-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.step-item:last-child{border-bottom:none}
+.step-check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .18s;margin-top:1px}
+.step-item.done .step-check{background:var(--gr);border-color:var(--gr);color:white}
+.step-item.done .step-text{color:var(--ink-l);text-decoration:line-through}
+.step-text{font-size:14px;color:var(--ink);line-height:1.65}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;color:var(--ink-l);min-width:20px}
+/* Rutyna player */
+.rutyna-step-player{padding:14px 0;border-bottom:0.5px solid var(--border);display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.rutyna-step-player:last-child{border-bottom:none}
+.rsp-check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .18s}
+.rutyna-step-player.done .rsp-check{background:var(--gr);border-color:var(--gr);color:white}
+.rutyna-step-player.done .rsp-text{color:var(--ink-l);text-decoration:line-through}
+.rsp-text{font-size:14px;color:var(--ink);line-height:1.6}
+/* Journal */
+.journal-item{background:white;border:0.5px solid var(--border2);border-radius:var(--radl);padding:18px 20px;margin-bottom:10px}
+.ji-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ji-type{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);font-weight:500}
+.ji-date{font-size:11px;color:var(--ink-l)}
+.ji-body{font-size:13px;color:var(--ink-m);line-height:1.65}
+@media(max-width:768px){
+  .topbar,.wrap{padding-left:18px;padding-right:18px}
+  nav{padding-left:18px;padding-right:18px}
+  .stats,.two,.three,.g31,.sm4{grid-template-columns:1fr}
+  .fr{flex-direction:column}
+  .days{gap:4px}.day .dt{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">剣道 <em>ASYSTENT</em></div>
+  <div class="dtxt" id="dtxt"></div>
+</div>
+
+<nav>
+  <div class="ni on" onclick="sw('dashboard')">Dashboard</div>
+  <div class="ni" onclick="sw('keiko')">Keiko</div>
+  <div class="ni" onclick="sw('mentalne')">Mentalne</div>
+  <div class="ni" onclick="sw('motoryczne')">Motoryczne</div>
+  <div class="ni" onclick="sw('przeciwnicy')">Przeciwnicy</div>
+  <div class="ni" onclick="sw('zawody')">Zawody</div>
+  <div class="ni" onclick="sw('kalendarz')">Kalendarz</div>
+  <div class="ni" onclick="sw('cykle')">Cykle</div>
+</nav>
+
+<div class="wrap">
+
+<!-- DASHBOARD -->
+<div id="tab-dashboard" class="pn on">
+  <div class="sec">Ten tydzień</div>
+  <div class="days" id="wdays"></div>
+  <div class="stats" id="stats-row"></div>
+  <div class="two mb2">
+    <div class="card">
+      <div class="ct">Nadchodzące eventy</div>
+      <div id="dash-events"><div style="font-size:13px;color:var(--ink-l)">Brak eventów.</div></div>
+      <button class="bg" style="width:100%;margin-top:14px;font-size:11px;padding:9px" onclick="sw('kalendarz')">Zarządzaj kalendarzem →</button>
+    </div>
+    <div class="card">
+      <div class="ct">Aktywny cykl treningowy</div>
+      <div id="dash-cycle"><div style="font-size:13px;color:var(--ink-l)">Brak aktywnego cyklu.</div></div>
+      <button class="bg" style="width:100%;margin-top:14px;font-size:11px;padding:9px" onclick="sw('cykle')">Zarządzaj cyklami →</button>
+    </div>
+  </div>
+  <div class="two mb2">
+    <div class="card">
+      <div class="ct">Audyt umiejętności</div>
+      <div id="dash-audyt"><div style="font-size:13px;color:var(--ink-l)">Brak audytów.</div></div>
+      <button class="bg" style="width:100%;margin-top:14px;font-size:11px;padding:9px" onclick="sw('mentalne')">Przejdź do audytu →</button>
+    </div>
+    <div class="card">
+      <div class="ct">Ostatnie notatki z keiko</div>
+      <div id="dash-hist"><div style="font-size:13px;color:var(--ink-l)">Brak notatek.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- KEIKO -->
+<div id="tab-keiko" class="pn">
+  <div class="subnav">
+    <div class="sni on" onclick="ksw(this,'k-nowy')">+ Nowa notatka</div>
+    <div class="sni" onclick="ksw(this,'k-historia')">Historia</div>
+    <div class="sni" onclick="ksw(this,'k-analiza')">Analiza wzorców</div>
+    <div class="sni" onclick="ksw(this,'k-pytaj')">Zapytaj trenera</div>
+  </div>
+
+  <div id="k-nowy">
+    <div class="fr mb">
+      <div class="fg"><label>Data</label><input type="date" id="k-date"></div>
+      <div class="fg"><label>Typ treningu</label><select id="k-typ"><option>Keiko — dojo</option><option>Trening indywidualny</option><option>Zgrupowanie kadrowe</option><option>Shiai keiko</option><option>Asa geiko</option></select></div>
+      <div class="fg" style="max-width:120px"><label>Czas (min)</label><input type="number" id="k-czas" placeholder="90"></div>
+    </div>
+
+    <div class="mb2">
+      <label>Segmentacja waza — kliknij segment żeby dodać notatki</label>
+      <div class="tags" id="waza-tags">
+        <div class="tag" onclick="toggleWaza(this,'Ojiwaza')">Ojiwaza</div>
+        <div class="tag" onclick="toggleWaza(this,'Shikake waza')">Shikake waza</div>
+        <div class="tag" onclick="toggleWaza(this,'Hiki waza')">Hiki waza</div>
+        <div class="tag" onclick="toggleWaza(this,'Oji — nuki')">Oji — nuki</div>
+        <div class="tag" onclick="toggleWaza(this,'Oji — suriage')">Oji — suriage</div>
+        <div class="tag" onclick="toggleWaza(this,'Oji — kaeshi')">Oji — kaeshi</div>
+        <div class="tag" onclick="toggleWaza(this,'Kihon')">Kihon</div>
+        <div class="tag" onclick="toggleWaza(this,'Ji keiko')">Ji keiko</div>
+        <div class="tag" onclick="toggleWaza(this,'Suburi')">Suburi</div>
+        <div class="tag" onclick="toggleWaza(this,'Kata')">Kata</div>
+        <div class="tag" onclick="toggleWaza(this,'Seme')">Seme</div>
+        <div class="tag" onclick="toggleWaza(this,'Ashisabaki')">Ashisabaki</div>
+        <div class="tag" onclick="toggleWaza(this,'Inne')">Inne</div>
+      </div>
+      <div id="waza-notes-container" style="margin-top:14px;display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+
+    <div class="mb2">
+      <label>3 rzeczy, które poszły dobrze — 1 do poprawy</label>
+      <div class="g31">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="gi"><div class="gn">1</div><textarea class="mi" id="k-d1" placeholder="Co poszło dobrze..."></textarea></div>
+          <div class="gi"><div class="gn">2</div><textarea class="mi" id="k-d2" placeholder="Co poszło dobrze..."></textarea></div>
+          <div class="gi"><div class="gn">3</div><textarea class="mi" id="k-d3" placeholder="Co poszło dobrze..."></textarea></div>
+        </div>
+        <div class="ri"><div class="rn">↑</div><textarea class="mi" id="k-pop" placeholder="Co chcę poprawić..." style="min-height:120px"></textarea></div>
+      </div>
+    </div>
+
+    <div class="mb2"><label>Wolne notatki</label><textarea id="k-notatki" style="min-height:90px" placeholder="Napisz co chcesz..."></textarea></div>
+
+    <div class="mb2">
+      <label>Energia i koncentracja</label>
+      <div style="display:flex;align-items:center;gap:14px;background:var(--bg2);padding:14px 16px;border-radius:var(--rad)">
+        <span style="font-size:12px;color:var(--ink-l);min-width:60px">Niska</span>
+        <input type="range" min="1" max="10" step="1" value="7" id="k-energia" oninput="document.getElementById('kev').textContent=this.value" style="flex:1">
+        <span style="font-size:12px;color:var(--ink-l);min-width:60px;text-align:right">Wysoka</span>
+        <span id="kev" style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--red);min-width:28px;text-align:center">7</span>
+        <span style="font-size:12px;color:var(--ink-l)">/10</span>
+      </div>
+    </div>
+
+    <div class="sr">
+      <button class="bg" onclick="clearKeiko()">Wyczyść</button>
+      <button class="bp" id="k-btn" onclick="saveKeiko()">Zapisz trening ↗</button>
+    </div>
+    <div id="k-save-confirm" style="display:none;margin-top:14px;padding:13px 16px;background:var(--grb);border:0.5px solid var(--grm);border-radius:var(--rad);font-size:13px;color:var(--gr)">&#10003; Trening zapisany.</div>
+  </div>
+
+  <!-- MODAL EDYCJI TRENINGU -->
+  <div class="modal-bg" id="edit-session-modal">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-t">Edytuj trening</div>
+      <div class="fr mb">
+        <div class="fg"><label>Data</label><input type="date" id="es-date"></div>
+        <div class="fg"><label>Typ</label><select id="es-typ"><option>Keiko — dojo</option><option>Trening indywidualny</option><option>Zgrupowanie kadrowe</option><option>Shiai keiko</option><option>Asa geiko</option></select></div>
+        <div class="fg" style="max-width:110px"><label>Czas (min)</label><input type="number" id="es-czas" placeholder="90"></div>
+      </div>
+      <div class="fr mb">
+        <div class="fg">
+          <label>Energia i koncentracja</label>
+          <div style="display:flex;align-items:center;gap:12px;background:var(--bg2);padding:11px 14px;border-radius:var(--rad)">
+            <span style="font-size:11px;color:var(--ink-l)">Niska</span>
+            <input type="range" min="1" max="10" step="1" value="7" id="es-energia" oninput="document.getElementById('esev').textContent=this.value" style="flex:1">
+            <span style="font-size:11px;color:var(--ink-l)">Wysoka</span>
+            <span id="esev" style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--red);min-width:24px;text-align:center">7</span>
+            <span style="font-size:11px;color:var(--ink-l)">/10</span>
+          </div>
+        </div>
+      </div>
+      <div class="mb">
+        <label>Co poszło dobrze</label>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div class="gi"><div class="gn">1</div><textarea class="mi" id="es-d1" placeholder="Co poszło dobrze..."></textarea></div>
+          <div class="gi"><div class="gn">2</div><textarea class="mi" id="es-d2" placeholder="Co poszło dobrze..."></textarea></div>
+          <div class="gi"><div class="gn">3</div><textarea class="mi" id="es-d3" placeholder="Co poszło dobrze..."></textarea></div>
+        </div>
+      </div>
+      <div class="mb"><label>Do poprawy</label><div class="ri"><div class="rn">↑</div><textarea class="mi" id="es-pop" placeholder="Co chcę poprawić..."></textarea></div></div>
+      <div class="mb"><label>Wolne notatki</label><textarea id="es-notatki" style="min-height:72px" placeholder="Notatki..."></textarea></div>
+      <div class="sr">
+        <button class="bg" onclick="closeEditModal()">Anuluj</button>
+        <button class="bp" onclick="saveEditSession()">Zapisz zmiany</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="k-historia" style="display:none">
+    <div class="sm4" id="k-hist-stats"></div>
+    <div id="k-hist-list"></div>
+  </div>
+
+  <div id="k-analiza" style="display:none">
+    <div class="sm4" id="k-an-stats"></div>
+    <div class="two mb2">
+      <div class="card"><div class="ct">Waza — częstotliwość</div><div id="waza-chart"></div></div>
+      <div class="card"><div class="ct">Energia — ostatnie 10 treningów</div><div id="en-chart"></div></div>
+    </div>
+    <div class="card mb2"><div class="ct">Powtarzające się obszary do poprawy</div><div id="improve-list"></div></div>
+    <div class="sr"><button class="bp" id="an-btn" onclick="deepAnalysis()">Głęboka analiza AI ↗</button></div>
+    <div id="an-result"></div>
+  </div>
+
+  <div id="k-pytaj" style="display:none">
+    <div class="card mb2"><div class="ct">Kontekst dla AI trenera</div><div id="pytaj-ctx" style="font-size:13px;color:var(--ink-m)"></div></div>
+    <div class="mb2">
+      <label>Szybkie pytania</label>
+      <div class="tags mb" id="quick-q" style="margin-bottom:12px">
+        <div class="tag" onclick="setQ(this,'Jakie waza powinam teraz priorytetyzować?')">Priorytety waza</div>
+        <div class="tag" onclick="setQ(this,'Jak poprawić moją seme na podstawie ostatnich treningów?')">Seme</div>
+        <div class="tag" onclick="setQ(this,'Jak wygląda mój trend energetyczny i co z nim zrobić?')">Trend energii</div>
+        <div class="tag" onclick="setQ(this,'Co powtarza się w moich słabych stronach i jak to naprawić?')">Słabe strony</div>
+        <div class="tag" onclick="setQ(this,'Zaproponuj plan treningowy na następne 2 tygodnie.')">Plan 2 tygodnie</div>
+        <div class="tag" onclick="setQ(this,'Jak wygląda mój progres przez ostatni miesiąc?')">Progres</div>
+      </div>
+      <textarea id="pytaj-q" style="min-height:80px" placeholder="Lub wpisz własne pytanie do trenera..."></textarea>
+    </div>
+    <div class="sr"><button class="bp" id="pytaj-btn" onclick="askCoach()">Zapytaj trenera ↗</button></div>
+    <div id="pytaj-result"></div>
+  </div>
+</div>
+
+<!-- MENTALNE -->
+<div id="tab-mentalne" class="pn">
+  <div class="subnav">
+    <div class="sni on" onclick="msw(this,'m-home')">Przygotowanie</div>
+    <div class="sni" onclick="msw(this,'m-audyt')">Audyt umiejętności</div>
+    <div class="sni" onclick="msw(this,'m-historia-audyt')">Historia audytów</div>
+    <div class="sni" onclick="msw(this,'m-dziennik')">Dziennik sesji</div>
+  </div>
+
+  <!-- HOME — 4 kafelki -->
+  <div id="m-home">
+    <div style="font-size:13px;color:var(--ink-l);margin-bottom:18px">Wybierz obszar nad którym chcesz dziś pracować:</div>
+    <div class="mental-tiles">
+      <div class="mental-tile" onclick="openModule('relaksacja')">
+        <div class="mt-icon">◎</div>
+        <div class="mt-name">Relaksacja</div>
+        <div class="mt-desc">Wycisz ciało i umysł przed lub po treningu</div>
+      </div>
+      <div class="mental-tile" onclick="openModule('oddech')">
+        <div class="mt-icon">◇</div>
+        <div class="mt-name">Ćwiczenia oddechowe</div>
+        <div class="mt-desc">Techniki oddechowe dopasowane do Twojego stanu</div>
+      </div>
+      <div class="mental-tile" onclick="openModule('wizualizacja')">
+        <div class="mt-icon">⊹</div>
+        <div class="mt-name">Wizualizacja</div>
+        <div class="mt-desc">Przygotuj się mentalnie na konkretną sytuację</div>
+      </div>
+      <div class="mental-tile" onclick="openModule('rutyna')">
+        <div class="mt-icon">⊿</div>
+        <div class="mt-name">Rutyna przedstartowa</div>
+        <div class="mt-desc">Zbuduj i przejdź przez swoją rutynę przed shiai</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODUŁ RELAKSACJA -->
+  <div id="m-relaksacja" style="display:none">
+    <div class="module-back" onclick="backToHome()">← Powrót</div>
+    <div class="module-header"><div class="mh-icon">◎</div><div><div class="mh-title">Relaksacja</div><div class="mh-sub">Dobierzemy ćwiczenie do Twojego aktualnego stanu</div></div></div>
+    <div class="card mb2">
+      <div class="ct">Co teraz czujesz?</div>
+      <div class="emotion-grid" id="rel-emotions">
+        <div class="emotion-btn" data-val="stres" onclick="selEmotion(this,'rel')">😤 Stres</div>
+        <div class="emotion-btn" data-val="zmeczenie" onclick="selEmotion(this,'rel')">😔 Zmęczenie</div>
+        <div class="emotion-btn" data-val="radosc" onclick="selEmotion(this,'rel')">😊 Radość</div>
+        <div class="emotion-btn" data-val="ekscytacja" onclick="selEmotion(this,'rel')">⚡ Ekscytacja</div>
+        <div class="emotion-btn" data-val="wyciszenie" onclick="selEmotion(this,'rel')">🌿 Wyciszenie</div>
+        <div class="emotion-btn" data-val="skupienie" onclick="selEmotion(this,'rel')">◎ Skupienie</div>
+        <div class="emotion-btn" data-val="niepokój" onclick="selEmotion(this,'rel')">😰 Niepokój</div>
+        <div class="emotion-btn" data-val="frustracja" onclick="selEmotion(this,'rel')">😤 Frustracja</div>
+      </div>
+      <div style="margin-top:16px" id="rel-intensity-wrap" style="display:none">
+        <label>Intensywność emocji</label>
+        <div style="display:flex;align-items:center;gap:14px;background:var(--bg2);padding:12px 16px;border-radius:var(--rad)">
+          <span style="font-size:12px;color:var(--ink-l)">Słaba</span>
+          <input type="range" min="1" max="10" step="1" value="5" id="rel-intensity" oninput="document.getElementById('rel-iv').textContent=this.value" style="flex:1">
+          <span style="font-size:12px;color:var(--ink-l)">Silna</span>
+          <span id="rel-iv" style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--red);min-width:22px;text-align:center">5</span>
+          <span style="font-size:12px;color:var(--ink-l)">/10</span>
+        </div>
+      </div>
+    </div>
+    <div class="card mb2">
+      <div class="ct">Kontekst (opcjonalnie)</div>
+      <select id="rel-ctx" style="margin-bottom:10px"><option value="">Brak szczególnego kontekstu</option><option>Przed treningiem</option><option>Po treningu</option><option>Przed shiai</option><option>Po przegranej walce</option><option>Po trudnym okresie</option></select>
+      <textarea id="rel-notes" style="min-height:64px" placeholder="Coś jeszcze co warto wiedzieć..."></textarea>
+    </div>
+    <div class="sr"><button class="bp" id="rel-btn" onclick="generateExercise('relaksacja')">Generuj ćwiczenie ↗</button></div>
+    <div id="rel-exercise-area"></div>
+  </div>
+
+  <!-- MODUŁ ODDECH -->
+  <div id="m-oddech" style="display:none">
+    <div class="module-back" onclick="backToHome()">← Powrót</div>
+    <div class="module-header"><div class="mh-icon">◇</div><div><div class="mh-title">Ćwiczenia oddechowe</div><div class="mh-sub">Dobierzemy technikę oddechową do Twojego celu</div></div></div>
+    <div class="card mb2">
+      <div class="ct">Cel ćwiczenia</div>
+      <div class="emotion-grid">
+        <div class="emotion-btn" data-val="wyciszyc" onclick="selEmotion(this,'odd')">🌊 Wyciszyć się</div>
+        <div class="emotion-btn" data-val="pobudzic" onclick="selEmotion(this,'odd')">⚡ Pobudzić się</div>
+        <div class="emotion-btn" data-val="skupic" onclick="selEmotion(this,'odd')">◎ Skupić uwagę</div>
+        <div class="emotion-btn" data-val="stres" onclick="selEmotion(this,'odd')">😤 Opanować stres</div>
+        <div class="emotion-btn" data-val="energia" onclick="selEmotion(this,'odd')">💪 Dodać energii</div>
+        <div class="emotion-btn" data-val="przed-walka" onclick="selEmotion(this,'odd')">⚔️ Przed walką</div>
+      </div>
+    </div>
+    <div class="card mb2">
+      <div class="ct">Stan wyjściowy</div>
+      <div class="emotion-grid" id="odd-emotions">
+        <div class="emotion-btn" data-val="stres" onclick="selEmotion(this,'odd-s')">😤 Stres</div>
+        <div class="emotion-btn" data-val="zmeczenie" onclick="selEmotion(this,'odd-s')">😔 Zmęczenie</div>
+        <div class="emotion-btn" data-val="ekscytacja" onclick="selEmotion(this,'odd-s')">⚡ Ekscytacja</div>
+        <div class="emotion-btn" data-val="spokój" onclick="selEmotion(this,'odd-s')">🌿 Spokój</div>
+        <div class="emotion-btn" data-val="niepokój" onclick="selEmotion(this,'odd-s')">😰 Niepokój</div>
+        <div class="emotion-btn" data-val="neutralny" onclick="selEmotion(this,'odd-s')">— Neutralny</div>
+      </div>
+      <div style="margin-top:16px">
+        <label>Czas jaki masz (minuty)</label>
+        <div style="display:flex;gap:8px">
+          <div class="time-btn on" data-min="2" onclick="selTime(this)">2 min</div>
+          <div class="time-btn" data-min="5" onclick="selTime(this)">5 min</div>
+          <div class="time-btn" data-min="10" onclick="selTime(this)">10 min</div>
+          <div class="time-btn" data-min="15" onclick="selTime(this)">15 min</div>
+        </div>
+      </div>
+    </div>
+    <div class="sr"><button class="bp" id="odd-btn" onclick="generateExercise('oddech')">Generuj technikę ↗</button></div>
+    <div id="odd-exercise-area"></div>
+  </div>
+
+  <!-- MODUŁ WIZUALIZACJA -->
+  <div id="m-wizualizacja" style="display:none">
+    <div class="module-back" onclick="backToHome()">← Powrót</div>
+    <div class="module-header"><div class="mh-icon">⊹</div><div><div class="mh-title">Wizualizacja</div><div class="mh-sub">Wybierz scenariusz i przygotuj się mentalnie</div></div></div>
+    <div class="card mb2">
+      <div class="ct">Scenariusz</div>
+      <div class="scenario-grid">
+        <div class="scenario-btn" data-val="przed-shiai" onclick="selScenario(this)">⚔️<br><span>Przed shiai</span></div>
+        <div class="scenario-btn" data-val="trudna-walka" onclick="selScenario(this)">🔥<br><span>Trudna walka</span></div>
+        <div class="scenario-btn" data-val="po-przegranej" onclick="selScenario(this)">↗️<br><span>Po przegranej</span></div>
+        <div class="scenario-btn" data-val="zgrupowanie" onclick="selScenario(this)">🎯<br><span>Zgrupowanie</span></div>
+        <div class="scenario-btn" data-val="powrot-po-przerwie" onclick="selScenario(this)">🌱<br><span>Powrót po przerwie</span></div>
+        <div class="scenario-btn" data-val="szczytowa-forma" onclick="selScenario(this)">⭐<br><span>Szczytowa forma</span></div>
+      </div>
+    </div>
+    <div class="card mb2">
+      <div class="ct">Dodatkowe informacje</div>
+      <div class="mb"><label>Jak się teraz czujesz?</label>
+        <div class="emotion-grid" id="wiz-emotions">
+          <div class="emotion-btn" data-val="stres" onclick="selEmotion(this,'wiz')">😤 Stres</div>
+          <div class="emotion-btn" data-val="pewnosc" onclick="selEmotion(this,'wiz')">💪 Pewność</div>
+          <div class="emotion-btn" data-val="watpliwosci" onclick="selEmotion(this,'wiz')">🤔 Wątpliwości</div>
+          <div class="emotion-btn" data-val="gotowość" onclick="selEmotion(this,'wiz')">✓ Gotowość</div>
+          <div class="emotion-btn" data-val="niepokój" onclick="selEmotion(this,'wiz')">😰 Niepokój</div>
+          <div class="emotion-btn" data-val="skupienie" onclick="selEmotion(this,'wiz')">◎ Skupienie</div>
+        </div>
+      </div>
+      <textarea id="wiz-notes" style="min-height:72px" placeholder="Na czym chcesz się skupić? Co jest dla Ciebie najważniejsze w tej sytuacji?"></textarea>
+    </div>
+    <div class="sr"><button class="bp" id="wiz-btn" onclick="generateExercise('wizualizacja')">Generuj wizualizację ↗</button></div>
+    <div id="wiz-exercise-area"></div>
+  </div>
+
+  <!-- MODUŁ RUTYNA -->
+  <div id="m-rutyna" style="display:none">
+    <div class="module-back" onclick="backToHome()">← Powrót</div>
+    <div class="module-header"><div class="mh-icon">⊿</div><div><div class="mh-title">Rutyna przedstartowa</div><div class="mh-sub">Zbuduj swoją rutynę lub przejdź przez zapisaną</div></div></div>
+
+    <div id="rutyna-view">
+      <div class="two mb2">
+        <div class="card" style="cursor:pointer;border-color:var(--red)" onclick="showRutynaEditor()">
+          <div class="ct">Edytuj rutynę</div>
+          <div style="font-size:13px;color:var(--ink-m)">Stwórz lub zmodyfikuj kroki swojej rutyny przedstartowej</div>
+          <div style="margin-top:12px;font-size:12px;color:var(--red);font-weight:500">Edytuj →</div>
+        </div>
+        <div class="card" style="cursor:pointer" onclick="startRutyna()">
+          <div class="ct">Wykonaj rutynę</div>
+          <div style="font-size:13px;color:var(--ink-m)">Przejdź krok po kroku przez swoją rutynę</div>
+          <div style="margin-top:12px;font-size:12px;color:var(--red);font-weight:500">Zacznij →</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">Aktualna rutyna</div>
+        <div id="rutyna-preview"></div>
+      </div>
+    </div>
+
+    <div id="rutyna-editor" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div style="font-size:15px;font-weight:500">Edytor rutyny</div>
+        <div style="display:flex;gap:8px">
+          <button class="bg" onclick="hideRutynaEditor()">Anuluj</button>
+          <button class="bp" onclick="saveRutyna()">Zapisz rutynę</button>
+        </div>
+      </div>
+      <div id="rutyna-steps-editor"></div>
+      <button class="bg" style="margin-top:10px;font-size:12px;padding:9px 16px" onclick="addRutynaStep()">+ Dodaj krok</button>
+    </div>
+
+    <div id="rutyna-player" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <div style="font-size:15px;font-weight:500">Wykonuję rutynę</div>
+        <button class="bg" onclick="stopRutyna()">Zakończ</button>
+      </div>
+      <div id="rutyna-player-steps"></div>
+      <div id="rutyna-done" style="display:none">
+        <div style="padding:18px;background:var(--grb);border:0.5px solid var(--grm);border-radius:var(--rad);margin-bottom:16px;font-size:14px;color:var(--gr);text-align:center">✓ Rutyna wykonana!</div>
+        <div class="mb"><label>Jak się czujesz po rutynie?</label>
+          <div class="emotion-grid" id="rut-after-emotions">
+            <div class="emotion-btn" data-val="gotowa" onclick="selEmotion(this,'rut-after')">✓ Gotowa</div>
+            <div class="emotion-btn" data-val="skupiona" onclick="selEmotion(this,'rut-after')">◎ Skupiona</div>
+            <div class="emotion-btn" data-val="spokojna" onclick="selEmotion(this,'rut-after')">🌿 Spokojna</div>
+            <div class="emotion-btn" data-val="pobudzona" onclick="selEmotion(this,'rut-after')">⚡ Pobudzona</div>
+            <div class="emotion-btn" data-val="nadal-stres" onclick="selEmotion(this,'rut-after')">😤 Nadal stres</div>
+          </div>
+        </div>
+        <div class="mb"><textarea id="rut-after-notes" style="min-height:64px" placeholder="Notatka po sesji..."></textarea></div>
+        <div class="sr" style="margin-top:0"><button class="bp" onclick="saveRutynaSession()">Zapisz sesję</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDYT UMIEJĘTNOŚCI -->
+  <div id="m-audyt" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:4px">Audyt umiejętności</div>
+        <div style="font-size:13px;color:var(--ink-l)">Oceń siebie w 10 kluczowych obszarach. Wróć za 3 miesiące żeby zobaczyć progres.</div>
+      </div>
+      <div id="audyt-next-info" style="font-size:12px;color:var(--ink-l);text-align:right;background:var(--bg2);padding:10px 14px;border-radius:var(--rad)"></div>
+    </div>
+    <div class="card mb2"><div class="ct">Data audytu</div><div style="max-width:220px"><input type="date" id="audyt-date"></div></div>
+    <div class="card mb2">
+      <div class="ct">Umiejętności do oceny</div>
+      <div style="font-size:12px;color:var(--ink-l);margin-bottom:16px">Możesz edytować nazwy — dostosuj je do swoich priorytetów.</div>
+      <div id="skill-rows"></div>
+    </div>
+    <div class="card mb2"><div class="ct">Komentarz</div><textarea id="audyt-comment" style="min-height:80px" placeholder="Jak się czujesz z tymi wynikami? Co chcesz poprawić w następnym cyklu?"></textarea></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div id="audyt-last-info" style="font-size:12px;color:var(--ink-l)"></div>
+      <div class="sr" style="margin-top:0">
+        <button class="bg" onclick="resetAudytFields()">Wyczyść</button>
+        <button class="bp" id="audyt-btn" onclick="saveAudyt()">Zapisz audyt</button>
+      </div>
+    </div>
+    <div id="audyt-confirm" style="display:none;margin-top:14px;padding:13px 16px;background:var(--grb);border:0.5px solid var(--grm);border-radius:var(--rad);font-size:13px;color:var(--gr)">&#10003; Audyt zapisany.</div>
+  </div>
+
+  <!-- HISTORIA AUDYTÓW -->
+  <div id="m-historia-audyt" style="display:none">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:20px">Historia audytów</div>
+    <div id="audyt-history-list"></div>
+  </div>
+
+  <!-- DZIENNIK SESJI -->
+  <div id="m-dziennik" style="display:none">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:20px">Dziennik sesji mentalnych</div>
+    <div id="mental-journal-list"></div>
+  </div>
+</div>
+
+<!-- MOTORYCZNE -->
+<div id="tab-motoryczne" class="pn">
+  <div class="two mb2">
+    <div class="card">
+      <div class="ct">Faza cyklu siłowego</div>
+      <select id="mo-faza" style="margin-bottom:12px"><option>Miesiąc 1 — Wytrzymałość</option><option selected>Miesiąc 2 — Siła</option><option>Miesiąc 3 — Siła dynamiczna</option></select>
+      <div style="font-size:12px;color:var(--ink-l);margin-bottom:8px">Tydzień 3 z 4</div>
+      <div class="pb-track"><div class="pb-fill" style="width:68%"></div></div>
+    </div>
+    <div class="card">
+      <div class="ct">WHOOP / dane regeneracji</div>
+      <textarea id="mo-whoop" placeholder="Recovery %, HRV, sen, strain score..."></textarea>
+    </div>
+  </div>
+  <div class="card mb2">
+    <div class="ct">Ćwiczenia siłowe</div>
+    <div style="display:grid;grid-template-columns:2fr 0.7fr 0.7fr 0.7fr;gap:9px;margin-bottom:9px;font-size:11px;color:var(--ink-l);letter-spacing:0.08em;text-transform:uppercase;padding:0 2px">
+      <span>Ćwiczenie</span><span>Serie</span><span>Powt.</span><span>Kg</span>
+    </div>
+    <div id="ex-list">
+      <div style="display:grid;grid-template-columns:2fr 0.7fr 0.7fr 0.7fr;gap:9px;margin-bottom:8px"><input type="text" placeholder="np. Martwy ciąg"><input type="number" placeholder="4"><input type="number" placeholder="8"><input type="number" placeholder="80"></div>
+      <div style="display:grid;grid-template-columns:2fr 0.7fr 0.7fr 0.7fr;gap:9px;margin-bottom:8px"><input type="text" placeholder="np. Przysiad"><input type="number" placeholder="4"><input type="number" placeholder="8"><input type="number" placeholder="60"></div>
+    </div>
+    <button class="bg" style="font-size:12px;padding:9px 16px;margin-top:6px" onclick="addEx()">+ Dodaj ćwiczenie</button>
+  </div>
+  <div class="card mb2"><div class="ct">Fizjo — dolegliwości</div><textarea id="mo-fizjo" placeholder="Co boli, od kiedy, intensywność (1–10)... Asystent ostrzeże Cię jeśli coś pojawia się regularnie."></textarea></div>
+  <div class="sr">
+    <button class="bg" onclick="document.getElementById('mo-result').innerHTML=''">Wyczyść</button>
+    <button class="bp" id="mo-btn" onclick="analyzeMoto()">Analizuj i zapisz ↗</button>
+  </div>
+  <div id="mo-result"></div>
+</div>
+
+<!-- PRZECIWNICY -->
+<div id="tab-przeciwnicy" class="pn">
+  <div id="opp-list-v">
+    <div class="fr mb" style="align-items:flex-end">
+      <div class="fg"><label>Szukaj</label><input type="text" id="opp-search" placeholder="Imię, nazwisko, klub..." oninput="renderOpps()"></div>
+      <button class="bp" onclick="newOpp()">+ Nowy profil</button>
+    </div>
+    <div class="card"><div id="opp-list"><div style="font-size:13px;color:var(--ink-l);padding:8px 0">Brak profili.</div></div></div>
+  </div>
+  <div id="opp-detail-v" style="display:none">
+    <div style="font-size:12px;color:var(--ink-l);cursor:pointer;margin-bottom:16px;display:inline-flex;align-items:center;gap:6px" onclick="backOpps()">← Powrót do listy</div>
+    <div class="card">
+      <div class="fr mb"><div class="fg"><label>Imię i nazwisko</label><input type="text" id="od-name" placeholder="np. Jan Kowalski"></div><div class="fg"><label>Klub / reprezentacja</label><input type="text" id="od-klub" placeholder="np. Musashi Warszawa"></div></div>
+      <div class="mb2">
+        <label>Typ reaktywności — zaznacz wszystkie pasujące</label>
+        <div class="tags" id="opp-tags">
+          <div class="tag" onclick="this.classList.toggle('on')">Cofa się</div>
+          <div class="tag" onclick="this.classList.toggle('on')">Zasłania rękami ↑</div>
+          <div class="tag" onclick="this.classList.toggle('on')">Atakuje na impuls</div>
+          <div class="tag" onclick="this.classList.toggle('on')">Reaguje na późny impuls</div>
+        </div>
+      </div>
+      <div class="mb"><label>Preferowane waza</label><input type="text" id="od-waza" placeholder="np. men, kote-men, tsuki"></div>
+      <div class="mb2"><label>Notatki taktyczne</label><textarea id="od-notatki" placeholder="Słabe strony, tendencje, co zadziałało na mnie, co zadziałało na nich..."></textarea></div>
+      <div class="sr">
+        <button class="bg" onclick="deleteOpp()">Usuń profil</button>
+        <button class="bg" onclick="saveOpp()">Zapisz profil</button>
+        <button class="bp" id="opp-btn" onclick="getOppStrategy()">Strategia walki ↗</button>
+      </div>
+      <div id="opp-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ZAWODY -->
+<div id="tab-zawody" class="pn">
+  <div class="fr mb">
+    <div class="fg"><label>Nazwa zawodów</label><input type="text" id="z-nazwa" placeholder="np. Mistrzostwa Polski 2026"></div>
+    <div class="fg" style="max-width:170px"><label>Data</label><input type="date" id="z-data"></div>
+    <div class="fg" style="max-width:180px"><label>Wynik</label><select id="z-wynik"><option>Wybierz...</option><option>1. miejsce</option><option>2. miejsce</option><option>3. miejsce</option><option>Ćwierćfinał</option><option>Faza grupowa</option></select></div>
+  </div>
+  <div class="card mb2">
+    <div class="ct">Przebieg walk</div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 2fr;gap:9px;margin-bottom:9px;font-size:11px;color:var(--ink-l);letter-spacing:0.08em;text-transform:uppercase;padding:0 2px"><span>Przeciwnik</span><span>Wynik</span><span>Co zadziałało / ippon</span></div>
+    <div id="fight-list">
+      <div style="display:grid;grid-template-columns:2fr 1fr 2fr;gap:9px;margin-bottom:8px"><input type="text" placeholder="Imię/nazwisko"><select><option>Wygrana</option><option>Przegrana</option><option>Remis</option></select><input type="text" placeholder="np. kote-men w 3s"></div>
+    </div>
+    <button class="bg" style="font-size:12px;padding:9px 16px;margin-top:6px" onclick="addFight()">+ Dodaj walkę</button>
+  </div>
+  <div class="two mb2">
+    <div class="card">
+      <div class="ct">Stan przed zawodami</div>
+      <div style="font-size:12px;color:var(--ink-l);margin-bottom:8px">Poziom pobudzenia</div>
+      <input type="range" min="1" max="10" step="1" value="7" id="z-pob" oninput="document.getElementById('z-pv').textContent=this.value+' / 10'" style="width:100%;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-l);margin-bottom:14px"><span>Wyciszenie</span><span id="z-pv" style="color:var(--red);font-weight:500">7 / 10</span><span>Pełne pobudzenie</span></div>
+      <textarea id="z-przed" placeholder="Jak się czułaś przed startem..."></textarea>
+    </div>
+    <div class="card">
+      <div class="ct">Ocena po zawodach</div>
+      <div class="gi mb" style="margin-bottom:9px"><div class="gn">+</div><textarea class="mi" id="z-dobre" placeholder="Co zadziałało..."></textarea></div>
+      <div class="ri"><div class="rn">↑</div><textarea class="mi" id="z-pop" placeholder="Co poprawić..."></textarea></div>
+    </div>
+  </div>
+  <div class="sr"><button class="bp" id="z-btn" onclick="analyzeZawody()">Analizuj i planuj ↗</button></div>
+  <div id="z-result"></div>
+</div>
+
+<!-- KALENDARZ -->
+<div id="tab-kalendarz" class="pn">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400">Kalendarz eventów <span id="cal-yr" style="color:var(--ink-l);font-weight:300"></span></div>
+    <button class="bp" onclick="openEvModal()">+ Dodaj event</button>
+  </div>
+  <div id="ev-list"></div>
+</div>
+
+<!-- CYKLE -->
+<div id="tab-cykle" class="pn">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400">Cykle treningowe</div>
+    <button class="bp" onclick="openCyModal()">+ Nowy cykl</button>
+  </div>
+  <div id="cy-list"></div>
+</div>
+
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="ev-modal">
+  <div class="modal">
+    <div class="modal-t">Nowy event</div>
+    <div class="mb"><label>Nazwa eventu</label><input type="text" id="ev-nazwa" placeholder="np. Mistrzostwa Polski 2026"></div>
+    <div class="fr mb"><div class="fg"><label>Data</label><input type="date" id="ev-data"></div><div class="fg"><label>Typ</label><select id="ev-typ"><option>Zawody — główny cel</option><option>Zawody — przygotowawcze</option><option>Zgrupowanie kadrowe</option><option>Shinsa / egzamin</option><option>Obóz treningowy</option><option>Inne</option></select></div></div>
+    <div class="mb"><label>Priorytet</label><select id="ev-prio"><option value="A">A — Główny cel sezonu</option><option value="B">B — Ważny event</option><option value="C">C — Przygotowawczy</option></select></div>
+    <div class="mb"><label>Cel / notatki</label><textarea id="ev-notatki" placeholder="Co chcę osiągnąć na tym evencie..."></textarea></div>
+    <div class="sr"><button class="bg" onclick="closeEvModal()">Anuluj</button><button class="bp" onclick="saveEvent()">Zapisz event</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="cy-modal">
+  <div class="modal">
+    <div class="modal-t">Nowy cykl treningowy</div>
+    <div class="mb"><label>Nazwa cyklu</label><input type="text" id="cy-nazwa" placeholder="np. Przygotowanie do MP 2026"></div>
+    <div class="fr mb"><div class="fg"><label>Data rozpoczęcia</label><input type="date" id="cy-start"></div><div class="fg"><label>Cel — event</label><select id="cy-event"><option value="">Brak</option></select></div></div>
+    <div class="mb">
+      <label>Fazy cyklu</label>
+      <div style="display:grid;grid-template-columns:1fr 0.6fr 1.4fr auto;gap:8px;margin-bottom:7px;font-size:10px;color:var(--ink-l);letter-spacing:0.08em;text-transform:uppercase;padding:0 2px"><span>Faza</span><span>Tygodnie</span><span>Fokus</span><span></span></div>
+      <div id="cy-phases">
+        <div style="display:grid;grid-template-columns:1fr 0.6fr 1.4fr auto;gap:8px;margin-bottom:7px;align-items:center"><select><option>Wytrzymałość</option><option>Siła</option><option>Siła dynamiczna</option><option>Technika</option><option>Taper / ostrość</option><option>Regeneracja</option></select><input type="number" placeholder="4" min="1"><input type="text" placeholder="np. baza tlenowa"><button class="del-btn" onclick="this.closest('div').remove()">✕</button></div>
+        <div style="display:grid;grid-template-columns:1fr 0.6fr 1.4fr auto;gap:8px;margin-bottom:7px;align-items:center"><select><option selected>Siła</option><option>Wytrzymałość</option><option>Siła dynamiczna</option><option>Technika</option><option>Taper / ostrość</option><option>Regeneracja</option></select><input type="number" placeholder="4" min="1"><input type="text" placeholder="np. ciężary, kihon"><button class="del-btn" onclick="this.closest('div').remove()">✕</button></div>
+        <div style="display:grid;grid-template-columns:1fr 0.6fr 1.4fr auto;gap:8px;margin-bottom:7px;align-items:center"><select><option selected>Taper / ostrość</option><option>Wytrzymałość</option><option>Siła</option><option>Siła dynamiczna</option><option>Technika</option><option>Regeneracja</option></select><input type="number" placeholder="2" min="1"><input type="text" placeholder="np. shiai, intensywność"><button class="del-btn" onclick="this.closest('div').remove()">✕</button></div>
+      </div>
+      <button class="bg" style="font-size:12px;padding:9px 16px;margin-top:6px" onclick="addPhase()">+ Dodaj fazę</button>
+    </div>
+    <div class="sr"><button class="bg" onclick="closeCyModal()">Anuluj</button><button class="bp" onclick="saveCycle()">Zapisz cykl</button></div>
+  </div>
+</div>
+
+<script>
+const DAYS=['Pon','Wt','Śr','Czw','Pt','Sob','Nd'];
+const TYPES=['Kendo','Kendo','Kendo','Siłownia','Fizjo','Zawody','Siłownia'];
+const MONTHS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+const MONTHS_F=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const TABS=['dashboard','keiko','mentalne','motoryczne','przeciwnicy','zawody','kalendarz','cykle'];
+const j2m=[6,0,1,2,3,4,5];
+let currentMood='';let currentOppIdx=-1;
+let DB={sessions:[],opponents:[],competitions:[],strength:[],events:[],cycles:[]};
+try{const s=localStorage.getItem('kendo_db');if(s)DB=JSON.parse(s);}catch(e){}
+function save(){try{localStorage.setItem('kendo_db',JSON.stringify(DB));}catch(e){}}
+
+document.getElementById('dtxt').textContent=new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+document.getElementById('k-date').value=new Date().toISOString().split('T')[0];
+document.getElementById('z-data').value=new Date().toISOString().split('T')[0];
+if(document.getElementById('cal-yr'))document.getElementById('cal-yr').textContent=new Date().getFullYear();
+
+function sw(name){
+  document.querySelectorAll('.pn').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.getElementById('tab-'+name).classList.add('on');
+  document.querySelectorAll('.ni')[TABS.indexOf(name)].classList.add('on');
+  if(name==='dashboard')renderDash();
+  if(name==='przeciwnicy')renderOpps();
+  if(name==='kalendarz')renderEvents();
+  if(name==='cykle')renderCycles();
+}
+
+function ksw(btn,id){
+  document.querySelectorAll('.subnav .sni').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ['k-nowy','k-historia','k-analiza','k-pytaj'].forEach(i=>document.getElementById(i).style.display='none');
+  document.getElementById(id).style.display='block';
+  if(id==='k-historia')renderKHistory();
+  if(id==='k-analiza')renderKAnaliza();
+  if(id==='k-pytaj')renderPytaj();
+}
+
+function daysUntil(d){const dt=new Date(d);dt.setHours(0,0,0,0);const n=new Date();n.setHours(0,0,0,0);return Math.round((dt-n)/86400000);}
+
+function renderDash(){
+  const todayM=j2m[new Date().getDay()];
+  const now=new Date();
+  const thisWeek=DB.sessions.filter(s=>(now-new Date(s.date))/86400000<7);
+  const DONE=DAYS.map((_,i)=>thisWeek.some(s=>j2m[new Date(s.date).getDay()]===i));
+  const wr=document.getElementById('wdays');wr.innerHTML='';
+  DAYS.forEach((d,i)=>{const el=document.createElement('div');el.className='day'+(DONE[i]?' done':'')+(i===todayM?' today':'');el.innerHTML=`<div class="dn">${d}</div><div class="dot"></div><div class="dt">${TYPES[i]}</div>`;wr.appendChild(el);});
+  const ms=DB.sessions.filter(s=>{const d=new Date(s.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).length;
+  const ys=DB.sessions.filter(s=>new Date(s.date).getFullYear()===now.getFullYear()).length;
+  const up=DB.events.filter(e=>daysUntil(e.date)>=0).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  document.getElementById('stats-row').innerHTML=`
+    <div class="sc"><div class="n">${ms}</div><div class="l">Treningi / miesiąc</div></div>
+    <div class="sc"><div class="n">${ys}</div><div class="l">Treningi / rok</div><div class="s">cel: 160</div></div>
+    <div class="sc"><div class="n">${up.length?daysUntil(up[0].date):'—'}</div><div class="l">Dni do eventu</div><div class="s">${up[0]?up[0].name.slice(0,22):'brak eventów'}</div></div>
+    <div class="sc"><div class="n">${DB.opponents.length}</div><div class="l">Przeciwnicy</div></div>`;
+  const de=document.getElementById('dash-events');
+  if(!up.length){de.innerHTML='<div style="font-size:13px;color:var(--ink-l)">Brak zaplanowanych eventów.</div>';}
+  else{de.innerHTML=up.slice(0,3).map(e=>{const du=daysUntil(e.date);const d=new Date(e.date);const cls=du<=14?'u':du<=45?'s':'l';const lbl=du===0?'dziś':du===1?'jutro':du+'d';return`<div class="ev-item"><div class="ev-badge"><div class="ev-d">${d.getDate()}</div><div class="ev-m">${MONTHS[d.getMonth()]}</div></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:14px;font-weight:500">${e.name}</span><span class="ev-pill ${cls}">${lbl}</span>${e.priority==='A'?'<span class="ev-pill u">Cel A</span>':''}</div><div style="font-size:12px;color:var(--ink-l);margin-top:2px">${e.type}</div></div></div>`;}).join('');}
+  const ac=getActiveCycle();
+  const dc=document.getElementById('dash-cycle');
+  if(!ac){dc.innerHTML='<div style="font-size:13px;color:var(--ink-l)">Brak aktywnego cyklu.</div>';}
+  else{const pct=Math.min(Math.round(ac.elapsedWeeks/ac.totalWeeks*100),100);dc.innerHTML=`<div style="font-size:15px;font-weight:500;margin-bottom:4px">${ac.cycle.name}</div><div style="font-size:12px;color:var(--ink-l);margin-bottom:12px">Tydzień ${ac.elapsedWeeks} z ${ac.totalWeeks}</div><div class="pb-wrap"><div class="pb-row"><span>Postęp cyklu</span><span style="color:var(--red)">${pct}%</span></div><div class="pb-track"><div class="pb-fill" style="width:${pct}%"></div></div></div>${ac.currentPhase?`<div style="margin-top:10px;font-size:13px;color:var(--ink-m)">Faza: <strong>${ac.currentPhase.name}</strong> — tydzień ${ac.phaseWeek}${ac.currentPhase.focus?' · '+ac.currentPhase.focus:''}</div>`:''}`;}
+  const hl=document.getElementById('dash-hist');
+  const recent=(DB.sessions||[]).slice(-3).reverse();
+  if(!recent.length){hl.innerHTML='<div style="font-size:13px;color:var(--ink-l)">Brak notatek. Dodaj pierwszą w zakładce Keiko.</div>';return;}
+  hl.innerHTML=recent.map(s=>`<div style="padding:12px 0;border-bottom:0.5px solid var(--border)"><div style="font-size:12px;color:var(--ink-l)">${s.date} · ${s.type} · ${s.time||'?'} min</div><div style="font-size:13px;margin-top:4px;color:var(--ink-m)">${(s.improve||s.notes||'').slice(0,100)}</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">${(s.waza||[]).map(w=>`<span style="padding:2px 9px;border-radius:10px;font-size:11px;background:var(--rl);color:var(--red);border:0.5px solid var(--rm)">${w}</span>`).join('')}</div></div>`).join('');
+
+  // Audyt widget
+  const da=document.getElementById('dash-audyt');
+  const audits=DB.audits||[];
+  if(!audits.length){
+    da.innerHTML='<div style="font-size:13px;color:var(--ink-l)">Brak audytów. Wypełnij pierwszy w zakładce Mentalne.</div>';
+  } else {
+    const last=audits[audits.length-1];
+    const lastDate=new Date(last.date);
+    const nextDate=new Date(lastDate);nextDate.setMonth(nextDate.getMonth()+3);
+    const daysLeft=Math.ceil((nextDate-new Date())/86400000);
+    const avg=Math.round(last.skills.reduce((s,sk)=>s+sk.score,0)/last.skills.length*10)/10;
+    const isOverdue=daysLeft<=0;
+    const urgentColor=isOverdue?'var(--gr)':daysLeft<=14?'var(--red)':'var(--ink-m)';
+    da.innerHTML=`
+      <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:14px">
+        <div style="flex:1">
+          <div style="font-size:12px;color:var(--ink-l);margin-bottom:3px">Ostatni audyt</div>
+          <div style="font-size:14px;font-weight:500;color:var(--ink)">${last.date}</div>
+          <div style="font-size:12px;color:var(--ink-l);margin-top:2px">Średnia: <strong>${avg}/10</strong></div>
+        </div>
+        <div style="text-align:center;background:${isOverdue?'var(--grb)':'var(--rl)'};border:0.5px solid ${isOverdue?'var(--grm)':'var(--rm)'};border-radius:var(--rad);padding:10px 14px">
+          ${isOverdue
+            ?`<div style="font-size:12px;font-weight:500;color:var(--gr)">Czas na audyt!</div>`
+            :`<div style="font-size:11px;color:var(--ink-l);margin-bottom:2px">Następny za</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--red);line-height:1">${daysLeft}</div>
+              <div style="font-size:11px;color:var(--ink-l)">dni</div>`
+          }
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${last.skills.slice(0,4).map(sk=>`
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:12px;color:var(--ink-m);min-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${sk.name}</span>
+            <div style="flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden">
+              <div style="height:100%;width:${sk.score/10*100}%;background:var(--red);border-radius:2px"></div>
+            </div>
+            <span style="font-size:12px;font-weight:500;color:var(--ink-m);min-width:20px;text-align:right">${sk.score}</span>
+          </div>`).join('')}
+        ${last.skills.length>4?`<div style="font-size:11px;color:var(--ink-l);margin-top:2px">+${last.skills.length-4} więcej...</div>`:''}
+      </div>`;
+  }}
+
+function getActiveCycle(){
+  const now=new Date();now.setHours(0,0,0,0);
+  for(const c of DB.cycles){
+    const start=new Date(c.start);start.setHours(0,0,0,0);
+    let tw=c.phases.reduce((s,p)=>s+(parseInt(p.weeks)||0),0);
+    const end=new Date(start);end.setDate(end.getDate()+tw*7);
+    if(now>=start&&now<=end){
+      const ew=Math.floor((now-start)/86400000/7)+1;
+      let r=0,cp=null,pw=1;
+      for(const p of c.phases){const w=parseInt(p.weeks)||0;if(ew<=r+w){cp=p;pw=ew-r;break;}r+=w;}
+      return{cycle:c,currentPhase:cp,phaseWeek:pw,totalWeeks:tw,elapsedWeeks:ew};
+    }
+  }
+  return null;
+}
+
+async function callAI(prompt,rid,bid){
+  const btn=document.getElementById(bid);btn.disabled=true;
+  const el=document.getElementById(rid);
+  el.innerHTML=`<div class="ai-box"><div class="ai-lbl">Asystent AI</div><div style="display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-l)"><div class="dot-ani"><span></span><span></span><span></span></div> Analizuję...</div></div>`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:prompt}]})});
+    const data=await resp.json();
+    const txt=(data.content||[]).map(b=>b.text||'').join('')||'Brak odpowiedzi.';
+    el.innerHTML=`<div class="ai-box"><div class="ai-lbl">Analiza · ${new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}</div><div class="ai-txt">${txt}</div></div>`;
+    btn.disabled=false;return txt;
+  }catch(e){
+    el.innerHTML=`<div class="ai-box"><div class="ai-lbl" style="color:#c00">Błąd połączenia</div><div class="ai-txt">Sprawdź połączenie internetowe i spróbuj ponownie.</div></div>`;
+    btn.disabled=false;return '';
+  }
+}
+
+// WAZA NOTES
+const wazaNotesMap = {};
+function toggleWaza(el, name){
+  const container = document.getElementById('waza-notes-container');
+  const isOn = el.classList.contains('on');
+  if(isOn){
+    el.classList.remove('on');
+    const existing = document.getElementById('waza-note-'+name.replace(/[^a-z0-9]/gi,'_'));
+    if(existing){ wazaNotesMap[name] = existing.querySelector('textarea').value; existing.remove(); }
+  } else {
+    el.classList.add('on');
+    const card = document.createElement('div');
+    card.className = 'waza-note-card';
+    card.id = 'waza-note-'+name.replace(/[^a-z0-9]/gi,'_');
+    card.innerHTML = `<div class="waza-note-header"><span class="waza-note-name">${name}</span><span style="font-size:11px;color:var(--red);opacity:0.7">Przemyślenia, co ćwiczyłaś, co zadziałało...</span></div><div class="waza-note-body"><textarea placeholder="Opisz co robiłaś w tym segmencie, co szło dobrze, co wymaga pracy...">${wazaNotesMap[name]||''}</textarea></div>`;
+    container.appendChild(card);
+    card.querySelector('textarea').focus();
+  }
+}
+
+function getWazaNotes(){
+  const notes={};
+  document.querySelectorAll('.waza-note-card').forEach(card=>{
+    const name=card.querySelector('.waza-note-name').textContent;
+    const val=card.querySelector('textarea').value;
+    if(val.trim())notes[name]=val;
+  });
+  return notes;
+}
+
+function sessionToText(s){
+  const wazaLines=Object.entries(s.wazaNotes||{}).map(([w,n])=>`  ${w}: ${n}`).join('\n')||'—';
+  return`${s.date} | ${s.type} | ${s.time||'?'}min\nCo poszło dobrze: ${(s.good||[]).join('; ')||'—'}\nDo poprawy: ${s.improve||'—'}\nNotatki waza:\n${wazaLines}\nWolne notatki: ${s.notes||'—'}`;}
+
+async function saveKeiko(){
+  const btn=document.getElementById('k-btn');
+  btn.disabled=true;btn.textContent='Zapisuję...';
+  const s={date:document.getElementById('k-date').value||new Date().toISOString().split('T')[0],type:document.getElementById('k-typ').value,time:document.getElementById('k-czas').value,waza:[...document.querySelectorAll('#waza-tags .tag.on')].map(t=>t.textContent),wazaNotes:getWazaNotes(),good:['k-d1','k-d2','k-d3'].map(id=>document.getElementById(id).value).filter(Boolean),improve:document.getElementById('k-pop').value,energia:parseInt(document.getElementById('k-energia').value)||7,notes:document.getElementById('k-notatki').value,aiAnalysis:'',id:Date.now()};
+  if(!DB.sessions)DB.sessions=[];
+  DB.sessions.push(s);save();
+  btn.disabled=false;btn.textContent='Zapisz trening ↗';
+  const conf=document.getElementById('k-save-confirm');
+  conf.style.display='block';
+  setTimeout(()=>conf.style.display='none',3000);
+}
+
+let editingSessionId=null;
+function openEditSession(idx){
+  const s=DB.sessions[idx];if(!s)return;
+  editingSessionId=idx;
+  document.getElementById('es-date').value=s.date||'';
+  document.getElementById('es-typ').value=s.type||'Keiko — dojo';
+  document.getElementById('es-czas').value=s.time||'';
+  document.getElementById('es-energia').value=s.energia||7;
+  document.getElementById('esev').textContent=s.energia||7;
+  document.getElementById('es-d1').value=(s.good&&s.good[0])||'';
+  document.getElementById('es-d2').value=(s.good&&s.good[1])||'';
+  document.getElementById('es-d3').value=(s.good&&s.good[2])||'';
+  document.getElementById('es-pop').value=s.improve||'';
+  document.getElementById('es-notatki').value=s.notes||'';
+  document.getElementById('edit-session-modal').classList.add('open');
+}
+function closeEditModal(){document.getElementById('edit-session-modal').classList.remove('open');editingSessionId=null;}
+function saveEditSession(){
+  const idx=editingSessionId;if(idx===null||idx<0||idx>=DB.sessions.length)return;
+  const s=DB.sessions[idx];
+  s.date=document.getElementById('es-date').value;
+  s.type=document.getElementById('es-typ').value;
+  s.time=document.getElementById('es-czas').value;
+  s.energia=parseInt(document.getElementById('es-energia').value)||7;
+  s.good=[document.getElementById('es-d1').value,document.getElementById('es-d2').value,document.getElementById('es-d3').value].filter(Boolean);
+  s.improve=document.getElementById('es-pop').value;
+  s.notes=document.getElementById('es-notatki').value;
+  save();closeEditModal();renderKHistory();
+}
+function deleteSession(idx){
+  DB.sessions.splice(idx,1);
+  save();renderKHistory();
+}
+
+function clearKeiko(){
+  ['k-d1','k-d2','k-d3','k-pop','k-notatki'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('k-energia').value=7;document.getElementById('kev').textContent='7';
+  document.querySelectorAll('#waza-tags .tag').forEach(t=>t.classList.remove('on'));
+  document.getElementById('waza-notes-container').innerHTML='';
+  Object.keys(wazaNotesMap).forEach(k=>delete wazaNotesMap[k]);
+  document.getElementById('k-save-confirm').style.display='none';
+}
+
+function renderKHistory(){
+  const sessions=[...DB.sessions||[]].reverse();
+  const now=new Date();
+  const ms=sessions.filter(s=>new Date(s.date).getMonth()===now.getMonth()&&new Date(s.date).getFullYear()===now.getFullYear()).length;
+  const avg=sessions.length?Math.round(sessions.reduce((a,s)=>a+(s.energia||0),0)/sessions.length*10)/10:0;
+  document.getElementById('k-hist-stats').innerHTML=`<div class="sm"><div class="n">${sessions.length}</div><div class="l">Treningów łącznie</div></div><div class="sm"><div class="n">${ms}</div><div class="l">Ten miesiąc</div></div><div class="sm"><div class="n">${avg||'—'}</div><div class="l">Śr. energia</div></div><div class="sm"><div class="n">${sessions.filter(s=>s.aiAnalysis).length}</div><div class="l">Z analizą AI</div></div>`;
+  const hl=document.getElementById('k-hist-list');
+  if(!sessions.length){hl.innerHTML='<div style="font-size:14px;color:var(--ink-l);padding:16px 0">Brak notatek. Dodaj pierwszą w zakładce "Nowa notatka".</div>';return;}
+  const totalLen=sessions.length;
+  hl.innerHTML=sessions.map((s,i)=>{
+    const realIdx=totalLen-1-i;
+    const ec=s.energia>=8?'#4a9e56':s.energia>=5?'#ba7517':'#C8251A';
+    const wazaNotesHtml=s.wazaNotes&&Object.keys(s.wazaNotes).length?`<div class="hs"><div class="hsl">Notatki waza</div>${Object.entries(s.wazaNotes).map(([w,n])=>`<div style="margin-bottom:9px;border-left:2px solid var(--rm);padding-left:10px"><div style="font-size:11px;font-weight:500;color:var(--red);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px">${w}</div><div style="font-size:13px;color:var(--ink-m);line-height:1.6">${n}</div></div>`).join('')}</div>`:'';
+    const goodHtml=s.good&&s.good.length?`<div class="hs"><div class="hsl">Co poszło dobrze</div>${s.good.map((g,gi)=>`<div style="display:flex;gap:8px;margin-bottom:5px;font-size:13px"><span style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--gr);min-width:16px;line-height:1.2">${gi+1}</span><span>${g}</span></div>`).join('')}</div>`:'';
+    const improveHtml=s.improve?`<div class="hs"><div class="hsl">Do poprawy</div><div style="display:flex;gap:8px;font-size:13px"><span style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--red);line-height:1.2">↑</span>${s.improve}</div></div>`:'';
+    const notesHtml=s.notes?`<div class="hs"><div class="hsl">Wolne notatki</div><div class="hsv">${s.notes}</div></div>`:'';
+    const aiHtml=s.aiAnalysis?`<div class="hs"><div class="hsl" style="color:var(--red)">Analiza AI</div><div class="hsv" style="white-space:pre-wrap">${s.aiAnalysis}</div></div>`:'';
+    return`<div class="hist-card" data-idx="${realIdx}">
+      <div class="hh hist-toggle" data-idx="${realIdx}">
+        <div style="flex:1">
+          <div class="hdate">${s.date} · ${s.type}</div>
+          <div class="hmeta">${s.time?s.time+' min':'brak czasu'}</div>
+          <div class="htags">${(s.waza||[]).map(w=>`<span class="htag">${w}</span>`).join('')}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="width:9px;height:9px;border-radius:50%;background:${ec}"></div>
+            <span style="font-size:13px;font-weight:500;color:${ec}">${s.energia||'—'}</span>
+            <span style="font-size:10px;color:var(--ink-l)">/10</span>
+          </div>
+          <button class="btn-edit-session" data-idx="${realIdx}" style="padding:5px 11px;border-radius:var(--rad);border:0.5px solid var(--border2);background:white;font-size:11px;color:var(--ink-m);cursor:pointer;font-family:'DM Sans',sans-serif">Edytuj</button>
+          <button class="btn-del-session" data-idx="${realIdx}" style="padding:5px 11px;border-radius:var(--rad);border:0.5px solid var(--rm);background:var(--rl);font-size:11px;color:var(--red);cursor:pointer;font-family:'DM Sans',sans-serif">Usuń</button>
+        </div>
+      </div>
+      <div class="hbody">${goodHtml}${improveHtml}${wazaNotesHtml}${notesHtml}${aiHtml}</div>
+    </div>`;
+  }).join('');
+
+  // event delegation — jeden listener na całą listę
+  hl.onclick=function(e){
+    const delBtn=e.target.closest('.btn-del-session');
+    const editBtn=e.target.closest('.btn-edit-session');
+    const toggle=e.target.closest('.hist-toggle');
+    if(delBtn){
+      e.stopPropagation();
+      const idx=parseInt(delBtn.dataset.idx);
+      DB.sessions.splice(idx,1);
+      save();renderKHistory();
+      return;
+    }
+    if(editBtn){
+      e.stopPropagation();
+      openEditSession(parseInt(editBtn.dataset.idx));
+      return;
+    }
+    if(toggle&&!e.target.closest('button')){
+      const card=toggle.closest('.hist-card');
+      card.querySelector('.hbody').classList.toggle('open');
+      card.classList.toggle('exp');
+    }
+  };
+}
+
+function toggleH(c){c.querySelector('.hbody').classList.toggle('open');c.classList.toggle('exp');}
+
+function renderKAnaliza(){
+  const sessions=DB.sessions||[];const now=new Date();
+  const l30=sessions.filter(s=>(now-new Date(s.date))/86400000<=30);
+  const avg=sessions.length?Math.round(sessions.reduce((a,s)=>a+(s.energia||0),0)/sessions.length*10)/10:0;
+  const avg30=l30.length?Math.round(l30.reduce((a,s)=>a+(s.energia||0),0)/l30.length*10)/10:0;
+  document.getElementById('k-an-stats').innerHTML=`<div class="sm"><div class="n">${sessions.length}</div><div class="l">Treningów</div></div><div class="sm"><div class="n">${l30.length}</div><div class="l">Ostatnie 30 dni</div></div><div class="sm"><div class="n">${avg||'—'}</div><div class="l">Śr. energia</div></div><div class="sm"><div class="n">${avg30||'—'}</div><div class="l">Energia 30d</div></div>`;
+  const wc={};sessions.forEach(s=>(s.waza||[]).forEach(w=>{wc[w]=(wc[w]||0)+1;}));
+  const ws=Object.entries(wc).sort((a,b)=>b[1]-a[1]);const mx=ws[0]?.[1]||1;
+  document.getElementById('waza-chart').innerHTML=ws.length?ws.slice(0,8).map(([w,c])=>`<div class="wc-row"><span class="wc-lbl">${w}</span><div class="wc-bw"><div class="wc-b" style="width:${Math.round(c/mx*100)}%"></div></div><span class="wc-c">${c}×</span></div>`).join(''):'<div style="font-size:13px;color:var(--ink-l)">Brak danych.</div>';
+  const rec=sessions.slice(-10);
+  document.getElementById('en-chart').innerHTML=rec.length?`<div style="display:flex;gap:4px;align-items:flex-end;height:72px;margin-bottom:24px">${rec.map(s=>{const h=Math.round((s.energia||5)/10*64);const col=s.energia>=8?'#4a9e56':s.energia>=5?'#ba7517':'#C8251A';return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:64px;display:flex;align-items:flex-end"><div style="width:100%;height:${h}px;background:${col};border-radius:3px 3px 0 0;opacity:0.85"></div></div><span style="font-size:9px;color:var(--ink-l);transform:rotate(-40deg);white-space:nowrap">${s.date.slice(5)}</span></div>`;}).join('')}</div>`:'<div style="font-size:13px;color:var(--ink-l)">Brak danych.</div>';
+  const imp=sessions.map(s=>s.improve).filter(Boolean);
+  document.getElementById('improve-list').innerHTML=imp.length?`<div style="font-size:12px;color:var(--ink-l);margin-bottom:12px">Ostatnie ${Math.min(imp.length,5)} notatek:</div>`+imp.slice(-5).map(t=>`<div style="padding:10px 13px;background:var(--rl);border-radius:var(--rad);margin-bottom:7px;font-size:13px;border-left:3px solid var(--rm)">↑ ${t}</div>`).join(''):'<div style="font-size:13px;color:var(--ink-l)">Brak danych — uzupełnij pole "do poprawy" w notatkach.</div>';}
+
+async function deepAnalysis(){
+  const sessions=DB.sessions||[];
+  if(!sessions.length){document.getElementById('an-result').innerHTML='<div class="ai-box"><div class="ai-lbl">Brak danych</div><div class="ai-txt">Dodaj najpierw kilka notatek z treningów.</div></div>';return;}
+  const last=sessions.slice(-15);
+  await callAI(`Jesteś doświadczonym trenerem kendo (7 dan). Przeanalizuj wzorce z ostatnich ${last.length} treningów zawodniczki kendo. Odpowiedz po polsku.\n\nDANE Z TRENINGÓW:\n${last.map((s,i)=>`[${i+1}] ${sessionToText(s)}`).join('\n\n')}\n\nFormat odpowiedzi:\n\nWZORCE — CO WIDZĘ\n[Powtarzające się tendencje]\n\nPROGRES\n[Co się poprawiło]\n\nKLUCZOWE SŁABOŚCI\n[Co najczęściej się powtarza w "do poprawy"]\n\nREKOMENDACJE NA 4 TYGODNIE\n1.\n2.\n3.\n\nENERGIA I FORMA\n[Co mówi trend energetyczny]`,'an-result','an-btn');}
+
+function renderPytaj(){
+  const sessions=(DB.sessions||[]).slice(-8);
+  document.getElementById('pytaj-ctx').textContent=sessions.length?`Widzę ${sessions.length} ostatnich treningów (${sessions[0]?.date} – ${sessions[sessions.length-1]?.date}). AI odpowie na podstawie tych danych.`:'Brak notatek — dodaj najpierw kilka treningów.';}
+
+function setQ(el,q){document.querySelectorAll('#quick-q .tag').forEach(t=>t.classList.remove('on'));el.classList.add('on');document.getElementById('pytaj-q').value=q;}
+
+async function askCoach(){
+  const q=document.getElementById('pytaj-q').value.trim();
+  if(!q){document.getElementById('pytaj-result').innerHTML='<div class="ai-box"><div class="ai-lbl">Brak pytania</div><div class="ai-txt">Wpisz pytanie lub wybierz jedno z gotowych.</div></div>';return;}
+  const sessions=(DB.sessions||[]).slice(-10);
+  const ctx=sessions.length?`\nKONTEKST — OSTATNIE TRENINGI:\n${sessions.map((s,i)=>`[${i+1}] ${sessionToText(s)}`).join('\n\n')}`:'Brak danych z treningów.';
+  await callAI(`Jesteś doświadczonym trenerem kendo (7 dan). Zawodniczka zadaje Ci pytanie. Odpowiedz konkretnie i praktycznie po polsku. Używaj terminologii kendo.\n\nPYTANIE: ${q}\n${ctx}\n\nBądź bezpośrednia, konkretna i praktyczna. Jeśli masz dane z treningów — powołuj się na nie.`,'pytaj-result','pytaj-btn');
+  document.querySelectorAll('#quick-q .tag').forEach(t=>t.classList.remove('on'));}
+
+async function analyzeMoto(){
+  const exs=[...document.querySelectorAll('#ex-list > div')].map(r=>{const ins=r.querySelectorAll('input');return{e:ins[0]?.value,s:ins[1]?.value,p:ins[2]?.value,k:ins[3]?.value};}).filter(e=>e.e);
+  const s={date:new Date().toISOString().split('T')[0],faza:document.getElementById('mo-faza').value,whoop:document.getElementById('mo-whoop').value,exercises:exs,fizjo:document.getElementById('mo-fizjo').value};
+  if(!DB.strength)DB.strength=[];DB.strength.push(s);save();
+  await callAI(`Jesteś trenerem przygotowania motorycznego dla kendoki. Przeanalizuj trening siłowy i dane regeneracyjne. Odpowiedz po polsku.\n\nFaza cyklu: ${s.faza}\nDane WHOOP/regeneracja: ${s.whoop||'brak'}\nĆwiczenia: ${exs.map(e=>`${e.e}: ${e.s}x${e.p} @ ${e.k}kg`).join(', ')||'brak'}\nFizjo/dolegliwości: ${s.fizjo||'brak'}\n\n1. OCENA TRENINGU (czy obciążenie pasuje do fazy cyklu)\n2. REGENERACJA (czy dane sugerują potrzebę odpoczynku)\n3. FIZJO ALERT (jeśli są dolegliwości — czy to sygnał ostrzegawczy)\n4. NASTĘPNY KROK (co robić na kolejnym treningu siłowym)`,'mo-result','mo-btn');}
+
+async function analyzeZawody(){
+  const fights=[...document.querySelectorAll('#fight-list > div')].map(r=>{const ins=r.querySelectorAll('input,select');return{opp:ins[0]?.value,wynik:ins[1]?.value,note:ins[2]?.value};}).filter(f=>f.opp);
+  const comp={date:document.getElementById('z-data').value,nazwa:document.getElementById('z-nazwa').value,wynik:document.getElementById('z-wynik').value,fights,przed:document.getElementById('z-przed').value,dobre:document.getElementById('z-dobre').value,pop:document.getElementById('z-pop').value,pobudzenie:document.getElementById('z-pob').value};
+  if(!DB.competitions)DB.competitions=[];DB.competitions.push(comp);save();
+  await callAI(`Jesteś trenerem kendo. Przeanalizuj wyniki zawodów i zaplanuj dalszą pracę. Odpowiedz po polsku.\n\nZawody: ${comp.nazwa}\nWynik: ${comp.wynik}\nPobudzenie przed: ${comp.pobudzenie}/10\nStan przed startem: ${comp.przed||'brak'}\nWalki: ${fights.map(f=>`vs ${f.opp}: ${f.wynik} (${f.note})`).join('; ')||'brak'}\nCo zadziałało: ${comp.dobre||'brak'}\nCo poprawić: ${comp.pop||'brak'}\n\n1. ANALIZA STARTU\n2. WZORCE W WALKACH\n3. PLAN NA 4 TYGODNIE`,'z-result','z-btn');}
+
+function renderOpps(){
+  const q=(document.getElementById('opp-search')?.value||'').toLowerCase();
+  const f=DB.opponents.filter(o=>(o.name+' '+o.klub).toLowerCase().includes(q));
+  const el=document.getElementById('opp-list');
+  if(!f.length){el.innerHTML='<div style="font-size:13px;color:var(--ink-l);padding:8px 0">Brak profili. Dodaj pierwszego klikając "+ Nowy profil".</div>';return;}
+  el.innerHTML=f.map(o=>{const idx=DB.opponents.indexOf(o);return`<div class="opp-row" onclick="openOpp(${idx})"><div><div class="opp-n">${o.name||'Bez nazwy'}</div><div class="opp-m">${o.klub||'—'} · ${(o.reaktywnosc||[]).join(', ')||'brak typów'}</div></div><span style="color:var(--ink-l);font-size:18px">›</span></div>`;}).join('');}
+
+function newOpp(){currentOppIdx=-1;['od-name','od-klub','od-waza','od-notatki'].forEach(id=>document.getElementById(id).value='');document.querySelectorAll('#opp-tags .tag').forEach(t=>t.classList.remove('on'));document.getElementById('opp-result').innerHTML='';document.getElementById('opp-list-v').style.display='none';document.getElementById('opp-detail-v').style.display='block';}
+function openOpp(idx){currentOppIdx=idx;const o=DB.opponents[idx];document.getElementById('od-name').value=o.name||'';document.getElementById('od-klub').value=o.klub||'';document.getElementById('od-waza').value=o.waza||'';document.getElementById('od-notatki').value=o.notatki||'';document.querySelectorAll('#opp-tags .tag').forEach(t=>t.classList.toggle('on',(o.reaktywnosc||[]).includes(t.textContent)));document.getElementById('opp-result').innerHTML='';document.getElementById('opp-list-v').style.display='none';document.getElementById('opp-detail-v').style.display='block';}
+function saveOpp(){const r=[...document.querySelectorAll('#opp-tags .tag.on')].map(t=>t.textContent);const o={name:document.getElementById('od-name').value,klub:document.getElementById('od-klub').value,waza:document.getElementById('od-waza').value,notatki:document.getElementById('od-notatki').value,reaktywnosc:r};if(currentOppIdx>=0)DB.opponents[currentOppIdx]=o;else DB.opponents.push(o);save();backOpps();}
+function deleteOpp(){if(currentOppIdx>=0){DB.opponents.splice(currentOppIdx,1);save();}backOpps();}
+function backOpps(){document.getElementById('opp-list-v').style.display='block';document.getElementById('opp-detail-v').style.display='none';renderOpps();}
+
+async function getOppStrategy(){
+  const r=[...document.querySelectorAll('#opp-tags .tag.on')].map(t=>t.textContent);
+  await callAI(`Jesteś strategiem kendo. Przygotuj plan walki z konkretnym przeciwnikiem. Odpowiedz po polsku.\n\nPrzeciwnik: ${document.getElementById('od-name').value||'?'}\nKlub: ${document.getElementById('od-klub').value||'—'}\nTypy reaktywności: ${r.join(', ')||'nieznane'}\nPreferowane waza: ${document.getElementById('od-waza').value||'nieznane'}\nNotatki taktyczne: ${document.getElementById('od-notatki').value||'brak'}\n\n1. ANALIZA PRZECIWNIKA\n2. STRATEGIA (konkretne waza i dlaczego)\n3. PUŁAPKI (czego unikać)\n4. OTWARCIE WALKI (pierwsze 10 sekund)`,'opp-result','opp-btn');}
+
+function renderEvents(){
+  document.getElementById('cal-yr').textContent=new Date().getFullYear();
+  const sorted=[...DB.events].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const el=document.getElementById('ev-list');
+  if(!sorted.length){el.innerHTML='<div style="font-size:14px;color:var(--ink-l);padding:16px 0">Brak eventów. Dodaj pierwszy klikając przycisk wyżej.</div>';return;}
+  const now=new Date();now.setHours(0,0,0,0);
+  const up=sorted.filter(e=>new Date(e.date)>=now);
+  const past=sorted.filter(e=>new Date(e.date)<now);
+  let h='';
+  if(up.length){h+='<div class="sec" style="margin-bottom:14px">Nadchodzące</div>'+up.map(e=>evHTML(e,DB.events.indexOf(e))).join('');}
+  if(past.length){h+=`<div class="sec" style="margin-top:28px;margin-bottom:14px">Przeszłe</div>`+past.map(e=>evHTML(e,DB.events.indexOf(e),true)).join('');}
+  el.innerHTML=h;}
+
+function evHTML(e,idx,past=false){
+  const d=new Date(e.date);const du=daysUntil(e.date);
+  const pc={'A':'var(--rl)','B':'rgba(186,117,23,0.09)','C':'var(--bg2)'};
+  const pt={'A':'var(--red)','B':'#9a6010','C':'var(--ink-l)'};
+  const lbl=past?`${Math.abs(du)}d temu`:du===0?'dziś':du===1?'jutro':`za ${du}d`;
+  const cls=past?'l':du<=14?'u':du<=45?'s':'l';
+  return`<div class="card" style="margin-bottom:10px;${past?'opacity:0.6':''}"><div style="display:flex;align-items:flex-start;gap:16px"><div style="min-width:54px;text-align:center;background:${pc[e.priority]||'var(--bg2)'};border-radius:var(--rad);padding:10px 6px"><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;line-height:1;color:var(--ink)">${d.getDate()}</div><div style="font-size:9px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-l);margin-top:3px">${MONTHS[d.getMonth()]} ${d.getFullYear()}</div></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><span style="font-size:15px;font-weight:500">${e.name}</span><span class="ev-pill ${cls}">${lbl}</span><span style="font-size:10px;padding:2px 9px;border-radius:10px;background:${pc[e.priority]};color:${pt[e.priority]}">Priorytet ${e.priority}</span></div><div style="font-size:12px;color:var(--ink-l)">${e.type}</div>${e.notes?`<div style="font-size:13px;color:var(--ink-m);margin-top:6px">${e.notes}</div>`:''}</div><button class="del-btn" onclick="deleteEvent(${idx})">Usuń</button></div></div>`;}
+
+function openEvModal(){document.getElementById('ev-modal').classList.add('open');document.getElementById('ev-data').value=new Date().toISOString().split('T')[0];}
+function closeEvModal(){document.getElementById('ev-modal').classList.remove('open');}
+function saveEvent(){
+  const ev={name:document.getElementById('ev-nazwa').value||'Event',date:document.getElementById('ev-data').value,type:document.getElementById('ev-typ').value,priority:document.getElementById('ev-prio').value,notes:document.getElementById('ev-notatki').value};
+  DB.events.push(ev);save();closeEvModal();
+  document.getElementById('ev-nazwa').value='';document.getElementById('ev-notatki').value='';
+  renderEvents();}
+function deleteEvent(idx){DB.events.splice(idx,1);save();renderEvents();}
+
+function renderCycles(){
+  populateCyEvSelect();
+  const el=document.getElementById('cy-list');
+  if(!DB.cycles.length){el.innerHTML='<div style="font-size:14px;color:var(--ink-l);padding:16px 0">Brak cykli. Dodaj pierwszy klikając przycisk wyżej.</div>';return;}
+  const phClr={'Wytrzymałość':'#4a9e56','Siła':'#C8251A','Siła dynamiczna':'#ba7517','Taper / ostrość':'#185fa5','Technika':'#534AB7','Regeneracja':'#888780'};
+  const phP={'Wytrzymałość':'w','Siła':'s','Siła dynamiczna':'sd','Taper / ostrość':'t','Technika':'t','Regeneracja':'w'};
+  el.innerHTML=[...DB.cycles].reverse().map((c,ri)=>{
+    const idx=DB.cycles.length-1-ri;
+    const start=new Date(c.start);
+    let tw=c.phases.reduce((s,p)=>s+(parseInt(p.weeks)||0),0);
+    const end=new Date(start);end.setDate(end.getDate()+tw*7);
+    const ac=getActiveCycle()?.cycle===c;
+    return`<div class="cycle-blk" style="${ac?'border:1.5px solid var(--rm);':''};"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="cy-name">${c.name}${ac?' <span style="font-size:11px;color:var(--red);font-weight:400">— aktywny</span>':''}</div><div class="cy-dates">${start.toLocaleDateString('pl-PL')} → ${end.toLocaleDateString('pl-PL')} · ${tw} tygodni${c.eventName?' · Cel: '+c.eventName:''}</div></div><button class="del-btn" onclick="deleteCycle(${idx})">Usuń</button></div><div style="display:flex;gap:0;border-radius:3px;overflow:hidden;height:8px;margin:12px 0 9px"><div style="width:100%;display:flex">${c.phases.map(p=>`<div style="flex:${parseInt(p.weeks)||1};background:${phClr[p.name]||'#888'};opacity:0.75" title="${p.name}"></div>`).join('')}</div></div><div>${c.phases.map(p=>`<span class="ph-pill ${phP[p.name]||'w'}">${p.name} ${p.weeks}t${p.focus?' · '+p.focus:''}</span>`).join('')}</div></div>`;}).join('');}
+
+function populateCyEvSelect(){const sel=document.getElementById('cy-event');if(!sel)return;const up=DB.events.filter(e=>daysUntil(e.date)>=0).sort((a,b)=>new Date(a.date)-new Date(b.date));sel.innerHTML='<option value="">Brak</option>'+up.map(e=>`<option value="${e.name}">${e.name} (${e.date})</option>`).join('');}
+function openCyModal(){document.getElementById('cy-modal').classList.add('open');document.getElementById('cy-start').value=new Date().toISOString().split('T')[0];populateCyEvSelect();}
+function closeCyModal(){document.getElementById('cy-modal').classList.remove('open');}
+function addPhase(){const r=document.createElement('div');r.style.cssText='display:grid;grid-template-columns:1fr 0.6fr 1.4fr auto;gap:8px;margin-bottom:7px;align-items:center';r.innerHTML=`<select><option>Wytrzymałość</option><option>Siła</option><option>Siła dynamiczna</option><option>Technika</option><option>Taper / ostrość</option><option>Regeneracja</option></select><input type="number" placeholder="4" min="1"><input type="text" placeholder="Fokus..."><button class="del-btn" onclick="this.closest('div').remove()">✕</button>`;document.getElementById('cy-phases').appendChild(r);}
+function saveCycle(){const rows=[...document.querySelectorAll('#cy-phases > div')];const phases=rows.map(r=>{const els=r.querySelectorAll('select,input');return{name:els[0]?.value,weeks:els[1]?.value||4,focus:els[2]?.value};}).filter(p=>p.name);const c={name:document.getElementById('cy-nazwa').value||'Cykl',start:document.getElementById('cy-start').value,phases,eventName:document.getElementById('cy-event').value};DB.cycles.push(c);save();closeCyModal();document.getElementById('cy-nazwa').value='';renderCycles();}
+function deleteCycle(idx){DB.cycles.splice(idx,1);save();renderCycles();}
+function addEx(){const r=document.createElement('div');r.style.cssText='display:grid;grid-template-columns:2fr 0.7fr 0.7fr 0.7fr;gap:9px;margin-bottom:8px';r.innerHTML=`<input type="text" placeholder="Ćwiczenie"><input type="number" placeholder="4"><input type="number" placeholder="8"><input type="number" placeholder="0">`;document.getElementById('ex-list').appendChild(r);}
+function addFight(){const r=document.createElement('div');r.style.cssText='display:grid;grid-template-columns:2fr 1fr 2fr;gap:9px;margin-bottom:8px';r.innerHTML=`<input type="text" placeholder="Imię/nazwisko"><select><option>Wygrana</option><option>Przegrana</option><option>Remis</option></select><input type="text" placeholder="np. kote-men">`;document.getElementById('fight-list').appendChild(r);}
+
+// Close modals on background click
+document.querySelectorAll('.modal-bg').forEach(bg=>bg.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+
+// ── MENTALNE SUBNAV ──
+function msw(btn,id){
+  document.querySelectorAll('#tab-mentalne .sni').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ['m-home','m-relaksacja','m-oddech','m-wizualizacja','m-rutyna','m-audyt','m-historia-audyt','m-dziennik'].forEach(i=>{const el=document.getElementById(i);if(el)el.style.display='none';});
+  document.getElementById(id).style.display='block';
+  if(id==='m-audyt')initAudyt();
+  if(id==='m-historia-audyt')renderAudytHistory();
+  if(id==='m-dziennik')renderMentalJournal();
+}
+
+function openModule(name){
+  ['m-home','m-relaksacja','m-oddech','m-wizualizacja','m-rutyna'].forEach(i=>{const el=document.getElementById(i);if(el)el.style.display='none';});
+  document.getElementById('m-'+name).style.display='block';
+  if(name==='rutyna')initRutyna();
+}
+
+function backToHome(){
+  ['m-relaksacja','m-oddech','m-wizualizacja','m-rutyna'].forEach(i=>{const el=document.getElementById(i);if(el)el.style.display='none';});
+  document.getElementById('m-home').style.display='block';
+}
+
+// emotion & scenario selectors
+function selEmotion(el,group){
+  el.closest('.emotion-grid, .card').querySelectorAll('.emotion-btn[onclick*="\''+group+'\'"]').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  // show intensity for relaksacja
+  if(group==='rel'){const w=document.getElementById('rel-intensity-wrap');if(w)w.style.display='block';}
+}
+
+function selScenario(el){
+  document.querySelectorAll('.scenario-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function selTime(el){
+  document.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ── GENEROWANIE ĆWICZEŃ AI ──
+async function generateExercise(type){
+  const btnId=type==='relaksacja'?'rel-btn':type==='oddech'?'odd-btn':'wiz-btn';
+  const areaId=type==='relaksacja'?'rel-exercise-area':type==='oddech'?'odd-exercise-area':'wiz-exercise-area';
+  const btn=document.getElementById(btnId);
+  const area=document.getElementById(areaId);
+  btn.disabled=true;
+
+  let prompt='';
+  if(type==='relaksacja'){
+    const emotion=document.querySelector('#m-relaksacja .emotion-btn.on')?.dataset.val||'stres';
+    const intensity=document.getElementById('rel-intensity')?.value||5;
+    const ctx=document.getElementById('rel-ctx')?.value||'';
+    const notes=document.getElementById('rel-notes')?.value||'';
+    prompt=`Jesteś trenerem mentalnym dla zawodniczki kendo. Stwórz spersonalizowane ćwiczenie relaksacyjne po polsku.
+
+Stan: ${emotion} (intensywność: ${intensity}/10)
+Kontekst: ${ctx||'brak'}
+Dodatkowe info: ${notes||'brak'}
+
+Odpowiedz TYLKO w tym formacie JSON (bez żadnego innego tekstu):
+{"title":"Nazwa ćwiczenia","description":"Krótki opis (1 zdanie)","steps":["Krok 1 (konkretny, szczegółowy)","Krok 2","Krok 3","Krok 4","Krok 5"],"duration":"X minut","after_note":"Co powinna poczuć po ćwiczeniu"}`;
+  } else if(type==='oddech'){
+    const cel=document.querySelector('#m-oddech .emotion-grid:first-of-type .emotion-btn.on')?.dataset.val||'wyciszyc';
+    const stan=document.querySelector('#odd-emotions .emotion-btn.on')?.dataset.val||'neutralny';
+    const czas=document.querySelector('.time-btn.on')?.dataset.min||5;
+    prompt=`Jesteś trenerem mentalnym dla zawodniczki kendo. Dobierz technikę oddechową po polsku.
+
+Cel: ${cel}
+Stan wyjściowy: ${stan}
+Czas: ${czas} minut
+
+Odpowiedz TYLKO w tym formacie JSON:
+{"title":"Nazwa techniki","description":"Krótki opis techniki i dlaczego pasuje do tego stanu","steps":["Krok 1 z dokładnym timingiem (np. Wdech przez nos — 4 sekundy)","Krok 2","Krok 3","Krok 4"],"cycles":"Ile razy powtórzyć","after_note":"Co powinna poczuć"}`;
+  } else {
+    const scenario=document.querySelector('.scenario-btn.on')?.dataset.val||'przed-shiai';
+    const emotion=document.querySelector('#wiz-emotions .emotion-btn.on')?.dataset.val||'stres';
+    const notes=document.getElementById('wiz-notes')?.value||'';
+    prompt=`Jesteś trenerem mentalnym dla zawodniczki kendo. Stwórz szczegółową wizualizację po polsku.
+
+Scenariusz: ${scenario}
+Stan emocjonalny: ${emotion}
+Fokus: ${notes||'ogólne przygotowanie'}
+
+Odpowiedz TYLKO w tym formacie JSON:
+{"title":"Tytuł wizualizacji","description":"Wprowadzenie (1-2 zdania)","steps":["Krok 1 — zamknij oczy i... (bardzo szczegółowy, sensoryczny opis)","Krok 2","Krok 3","Krok 4","Krok 5 — zakończenie i powrót do tu i teraz"],"duration":"X minut","after_note":"Mantra lub nastawienie do zabrania ze sobą"}`;
+  }
+
+  area.innerHTML=`<div class="exercise-box"><div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-l)"><div class="dot-ani"><span></span><span></span><span></span></div> Tworzę ćwiczenie...</div></div>`;
+
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const data=await resp.json();
+    const raw=(data.content||[]).map(b=>b.text||'').join('').trim();
+    const clean=raw.replace(/```json|```/g,'').trim();
+    const ex=JSON.parse(clean);
+    renderExercise(area,ex,type);
+  }catch(e){
+    area.innerHTML=`<div class="exercise-box"><div style="color:var(--red);font-size:13px">Błąd połączenia. Sprawdź internet i spróbuj ponownie.</div></div>`;
+  }
+  btn.disabled=false;
+}
+
+function renderExercise(area,ex,type){
+  let stepsHtml=ex.steps.map((s,i)=>`
+    <div class="step-item" onclick="toggleStep(this)" data-idx="${i}">
+      <div class="step-check"><span style="font-size:11px">✓</span></div>
+      <div>
+        <div class="step-num">${i+1}</div>
+        <div class="step-text">${s}</div>
+      </div>
+    </div>`).join('');
+
+  area.innerHTML=`<div class="exercise-box">
+    <div class="ex-title">${ex.title}</div>
+    <div class="ex-sub">${ex.description}${ex.duration?' · '+ex.duration:''}</div>
+    <div id="ex-steps">${stepsHtml}</div>
+    ${ex.after_note?`<div style="margin-top:16px;padding:12px 14px;background:var(--rl);border-radius:var(--rad);border-left:3px solid var(--red);font-size:13px;color:var(--ink-m)">${ex.after_note}</div>`:''}
+    ${ex.cycles?`<div style="margin-top:12px;font-size:13px;color:var(--ink-m)">Powtórz: <strong>${ex.cycles}</strong></div>`:''}
+    <div style="margin-top:18px;padding-top:16px;border-top:0.5px solid var(--border)">
+      <div style="font-size:12px;color:var(--ink-l);margin-bottom:10px;letter-spacing:0.08em;text-transform:uppercase">Jak się czujesz po ćwiczeniu?</div>
+      <div class="emotion-grid" id="after-emotions">
+        <div class="emotion-btn" data-val="lepiej" onclick="selEmotion(this,'after')">✓ Lepiej</div>
+        <div class="emotion-btn" data-val="spokojniej" onclick="selEmotion(this,'after')">🌿 Spokojniej</div>
+        <div class="emotion-btn" data-val="gotowa" onclick="selEmotion(this,'after')">💪 Gotowa</div>
+        <div class="emotion-btn" data-val="bez-zmian" onclick="selEmotion(this,'after')">— Bez zmian</div>
+        <div class="emotion-btn" data-val="trudne" onclick="selEmotion(this,'after')">😔 Było trudne</div>
+      </div>
+      <textarea id="after-notes" style="min-height:64px;margin-top:10px" placeholder="Notatka po sesji..."></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="bp" onclick="saveMentalSession('${type}',${JSON.stringify(ex).replace(/'/g,'&#39;')})">Zapisz sesję</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleStep(el){
+  el.classList.toggle('done');
+  // check if all done
+  const all=[...document.querySelectorAll('.step-item')];
+  const done=all.filter(s=>s.classList.contains('done'));
+  if(done.length===all.length&&all.length>0){
+    document.getElementById('after-emotions')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+function saveMentalSession(type,ex){
+  if(!DB.mentalSessions)DB.mentalSessions=[];
+  const afterEmotion=document.querySelector('#after-emotions .emotion-btn.on')?.dataset.val||'';
+  const afterNotes=document.getElementById('after-notes')?.value||'';
+  const session={id:Date.now(),date:new Date().toISOString().split('T')[0],type,exerciseTitle:ex.title,afterEmotion,afterNotes};
+  DB.mentalSessions.push(session);save();
+  // show confirm
+  const btn=document.querySelector('.exercise-box .bp');
+  if(btn){btn.textContent='✓ Zapisano';btn.disabled=true;btn.style.background='var(--gr)';}
+}
+
+// ── RUTYNA PRZEDSTARTOWA ──
+function initRutyna(){
+  if(!DB.rutyna)DB.rutyna=[];
+  renderRutynaPreview();
+}
+
+function renderRutynaPreview(){
+  const el=document.getElementById('rutyna-preview');
+  if(!DB.rutyna||!DB.rutyna.length){
+    el.innerHTML='<div style="font-size:13px;color:var(--ink-l)">Brak zapisanej rutyny. Kliknij "Edytuj rutynę" żeby zacząć.</div>';
+    return;
+  }
+  el.innerHTML=DB.rutyna.map((s,i)=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--border)"><span style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--ink-l);min-width:20px">${i+1}</span><div><div style="font-size:14px;font-weight:500;color:var(--ink)">${s.name}</div>${s.desc?`<div style="font-size:12px;color:var(--ink-l);margin-top:2px">${s.desc}</div>`:''}</div></div>`).join('');
+}
+
+function showRutynaEditor(){
+  document.getElementById('rutyna-view').style.display='none';
+  document.getElementById('rutyna-editor').style.display='block';
+  const ed=document.getElementById('rutyna-steps-editor');
+  const steps=DB.rutyna&&DB.rutyna.length?DB.rutyna:[{name:'',desc:''},{name:'',desc:''},{name:'',desc:''}];
+  ed.innerHTML=steps.map((s,i)=>`<div class="fr mb" style="align-items:flex-start">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--ink-l);min-width:24px;padding-top:12px">${i+1}</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+      <input type="text" placeholder="Nazwa kroku (np. Suburi 100x)" value="${s.name||''}">
+      <input type="text" placeholder="Opis/notatka (opcjonalnie)" value="${s.desc||''}" style="font-size:13px">
+    </div>
+    <button onclick="this.closest('.fr').remove()" style="padding:6px 10px;border:0.5px solid var(--rm);background:var(--rl);border-radius:var(--rad);color:var(--red);cursor:pointer;font-size:12px;margin-top:8px;font-family:'DM Sans',sans-serif">✕</button>
+  </div>`).join('');
+}
+
+function addRutynaStep(){
+  const ed=document.getElementById('rutyna-steps-editor');
+  const i=ed.querySelectorAll('.fr').length+1;
+  const div=document.createElement('div');
+  div.className='fr mb';div.style.alignItems='flex-start';
+  div.innerHTML=`<div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--ink-l);min-width:24px;padding-top:12px">${i}</div><div style="flex:1;display:flex;flex-direction:column;gap:7px"><input type="text" placeholder="Nazwa kroku"><input type="text" placeholder="Opis/notatka (opcjonalnie)" style="font-size:13px"></div><button onclick="this.closest('.fr').remove()" style="padding:6px 10px;border:0.5px solid var(--rm);background:var(--rl);border-radius:var(--rad);color:var(--red);cursor:pointer;font-size:12px;margin-top:8px;font-family:'DM Sans',sans-serif">✕</button>`;
+  ed.appendChild(div);
+}
+
+function saveRutyna(){
+  const rows=[...document.querySelectorAll('#rutyna-steps-editor .fr')];
+  DB.rutyna=rows.map(r=>{const ins=r.querySelectorAll('input');return{name:ins[0]?.value||'',desc:ins[1]?.value||''}}).filter(s=>s.name.trim());
+  save();hideRutynaEditor();renderRutynaPreview();
+}
+
+function hideRutynaEditor(){
+  document.getElementById('rutyna-view').style.display='block';
+  document.getElementById('rutyna-editor').style.display='none';
+}
+
+function startRutyna(){
+  if(!DB.rutyna||!DB.rutyna.length){alert('Najpierw dodaj kroki do rutyny.');return;}
+  document.getElementById('rutyna-view').style.display='none';
+  document.getElementById('rutyna-player').style.display='block';
+  document.getElementById('rutyna-done').style.display='none';
+  const el=document.getElementById('rutyna-player-steps');
+  el.innerHTML=DB.rutyna.map((s,i)=>`<div class="rutyna-step-player" data-idx="${i}">
+    <div class="rsp-check">✓</div>
+    <div><div class="rsp-text" style="font-weight:500">${s.name}</div>${s.desc?`<div style="font-size:12px;color:var(--ink-l);margin-top:2px">${s.desc}</div>`:''}</div>
+  </div>`).join('');
+  el.onclick=function(e){
+    const step=e.target.closest('.rutyna-step-player');
+    if(!step)return;
+    step.classList.toggle('done');
+    const all=[...el.querySelectorAll('.rutyna-step-player')];
+    if(all.every(s=>s.classList.contains('done'))){
+      document.getElementById('rutyna-done').style.display='block';
+    }
+  };
+}
+
+function stopRutyna(){
+  document.getElementById('rutyna-view').style.display='block';
+  document.getElementById('rutyna-player').style.display='none';
+}
+
+function saveRutynaSession(){
+  if(!DB.mentalSessions)DB.mentalSessions=[];
+  const emotion=document.querySelector('#rut-after-emotions .emotion-btn.on')?.dataset.val||'';
+  const notes=document.getElementById('rut-after-notes')?.value||'';
+  DB.mentalSessions.push({id:Date.now(),date:new Date().toISOString().split('T')[0],type:'rutyna',exerciseTitle:'Rutyna przedstartowa',afterEmotion:emotion,afterNotes:notes});
+  save();stopRutyna();
+}
+
+// ── DZIENNIK SESJI ──
+function renderMentalJournal(){
+  const sessions=[...(DB.mentalSessions||[])].reverse();
+  const el=document.getElementById('mental-journal-list');
+  if(!sessions.length){el.innerHTML='<div style="font-size:14px;color:var(--ink-l);padding:16px 0">Brak zapisanych sesji.</div>';return;}
+  const typeNames={relaksacja:'Relaksacja',oddech:'Ćwiczenia oddechowe',wizualizacja:'Wizualizacja',rutyna:'Rutyna przedstartowa'};
+  el.innerHTML=sessions.map(s=>`<div class="journal-item">
+    <div class="ji-header">
+      <span class="ji-type">${typeNames[s.type]||s.type}</span>
+      <span class="ji-date">${s.date}</span>
+    </div>
+    <div style="font-size:14px;font-weight:500;color:var(--ink);margin-bottom:6px">${s.exerciseTitle||''}</div>
+    ${s.afterEmotion?`<div style="margin-bottom:6px"><span style="font-size:11px;color:var(--ink-l);text-transform:uppercase;letter-spacing:0.08em">Po sesji: </span><span style="font-size:13px;color:var(--ink-m)">${s.afterEmotion}</span></div>`:''}
+    ${s.afterNotes?`<div class="ji-body">${s.afterNotes}</div>`:''}
+  </div>`).join('');
+}
+
+// ── AUDYT UMIEJĘTNOŚCI ──
+const DEFAULT_SKILLS=[
+  'Technika cięcia (hasuji)','Siła i stabilność postawy','Szybkość nóg (ashisabaki)',
+  'Seme i inicjatywa','Reagowanie na impuls','Wytrzymałość w ji keiko',
+  'Koncentracja i spokój','Czytanie przeciwnika','Precyzja waza','Zanshin'
+];
+
+function initAudyt(){
+  if(!DB.audits)DB.audits=[];
+  // set today as default date
+  const dateEl=document.getElementById('audyt-date');
+  if(dateEl)dateEl.value=new Date().toISOString().split('T')[0];
+  const lastAudit=DB.audits.length?DB.audits[DB.audits.length-1]:null;
+  const nextEl=document.getElementById('audyt-next-info');
+  if(lastAudit){
+    const lastDate=new Date(lastAudit.date);
+    const nextDate=new Date(lastDate);nextDate.setMonth(nextDate.getMonth()+3);
+    const daysLeft=Math.ceil((nextDate-new Date())/86400000);
+    nextEl.innerHTML=daysLeft>0
+      ?`<div style="font-size:11px;color:var(--ink-l);margin-bottom:2px">Następny audyt za</div><div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--red);line-height:1">${daysLeft}</div><div style="font-size:11px;color:var(--ink-l)">dni</div>`
+      :`<div style="font-weight:500;color:var(--gr);font-size:13px">&#10003; Czas na nowy audyt!</div>`;
+    document.getElementById('audyt-last-info').textContent=`Poprzedni audyt: ${lastAudit.date}`;
+  } else {
+    nextEl.innerHTML=`<div style="font-size:13px;color:var(--ink-l)">Pierwszy audyt</div>`;
+    document.getElementById('audyt-last-info').textContent='';
+  }
+  renderSkillRows(lastAudit);
+}
+
+function renderSkillRows(lastAudit){
+  const container=document.getElementById('skill-rows');
+  const skillNames=lastAudit?lastAudit.skills.map(s=>s.name):DEFAULT_SKILLS;
+  container.innerHTML=skillNames.map((name,i)=>{
+    const lastScore=lastAudit?lastAudit.skills[i]?.score:null;
+    const lastBadge=lastScore!=null?`<span style="font-size:11px;color:var(--ink-l);margin-top:2px;display:block">poprzednio: ${lastScore}/10</span>`:'';
+    return`<div class="skill-row">
+      <div>
+        <input class="skill-name-input" type="text" value="${name}" placeholder="Nazwa umiejętności..." data-skill-idx="${i}">
+        ${lastBadge}
+      </div>
+      <div class="skill-slider-wrap">
+        <input type="range" min="1" max="10" step="1" value="${lastScore||5}" data-skill-slider="${i}"
+          oninput="this.nextElementSibling.textContent=this.value">
+        <span class="skill-score">${lastScore||5}</span>
+        <span style="font-size:11px;color:var(--ink-l)">/10</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function resetAudytFields(){
+  document.querySelectorAll('[data-skill-slider]').forEach(sl=>{sl.value=5;sl.nextElementSibling.textContent='5';});
+  document.getElementById('audyt-comment').value='';
+}
+
+function saveAudyt(){
+  if(!DB.audits)DB.audits=[];
+  const nameInputs=[...document.querySelectorAll('[data-skill-idx]')];
+  const sliders=[...document.querySelectorAll('[data-skill-slider]')];
+  const skills=nameInputs.map((inp,i)=>({
+    name:inp.value.trim()||DEFAULT_SKILLS[i]||`Umiejętność ${i+1}`,
+    score:parseInt(sliders[i]?.value)||5
+  }));
+  const dateVal=document.getElementById('audyt-date')?.value||new Date().toISOString().split('T')[0];
+  const audit={date:dateVal,skills,comment:document.getElementById('audyt-comment').value,id:Date.now()};
+  DB.audits.push(audit);save();
+  const conf=document.getElementById('audyt-confirm');
+  conf.style.display='block';
+  setTimeout(()=>conf.style.display='none',3000);
+  initAudyt();
+}
+
+function renderAudytHistory(){
+  if(!DB.audits||!DB.audits.length){
+    document.getElementById('audyt-history-list').innerHTML='<div style="font-size:14px;color:var(--ink-l);padding:16px 0">Brak audytów. Wypełnij pierwszy w zakładce "Audyt umiejętności".</div>';
+    return;
+  }
+  const audits=[...DB.audits].reverse();
+  const container=document.getElementById('audyt-history-list');
+  container.innerHTML=audits.map((a,ai)=>{
+    const prevAudit=ai<audits.length-1?audits[ai+1]:null;
+    const barsHtml=a.skills.map((sk,si)=>{
+      const prev=prevAudit?prevAudit.skills[si]?.score:null;
+      const delta=prev!=null?sk.score-prev:null;
+      const fillClass=delta==null?'':delta>0?'improved':delta===0?'same':'';
+      const deltaHtml=delta!=null?`<span class="audyt-delta ${delta>0?'pos':delta<0?'neg':'neu'}">${delta>0?'+':''}${delta}</span>`:'';
+      return`<div class="audyt-bar-row">
+        <div class="audyt-bar-name" title="${sk.name}">${sk.name}</div>
+        <div class="audyt-bar-track"><div class="audyt-bar-fill ${fillClass}" style="width:${sk.score/10*100}%"></div></div>
+        <div style="display:flex;align-items:center;gap:5px;justify-content:flex-end">
+          <span class="audyt-score">${sk.score}</span>${deltaHtml}
+        </div>
+      </div>`;
+    }).join('');
+    const avg=Math.round(a.skills.reduce((s,sk)=>s+sk.score,0)/a.skills.length*10)/10;
+    const prevAvg=prevAudit?Math.round(prevAudit.skills.reduce((s,sk)=>s+sk.score,0)/prevAudit.skills.length*10)/10:null;
+    const avgDelta=prevAvg!=null?Math.round((avg-prevAvg)*10)/10:null;
+    return`<div class="audyt-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+        <div>
+          <div class="audyt-date">${a.date}</div>
+          <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300">${avg}</span>
+            <span style="font-size:13px;color:var(--ink-l)">/ 10 średnia</span>
+            ${avgDelta!=null?`<span style="font-size:13px;font-weight:500;color:${avgDelta>0?'var(--gr)':avgDelta<0?'var(--red)':'var(--ink-l)'}">${avgDelta>0?'+':''}${avgDelta} vs poprzedni</span>`:''}
+          </div>
+        </div>
+        <button data-del-audit="${a.id}" style="padding:4px 10px;border-radius:var(--rad);border:0.5px solid var(--rm);background:var(--rl);font-size:11px;color:var(--red);cursor:pointer;font-family:'DM Sans',sans-serif">Usuń</button>
+      </div>
+      <div class="audyt-bars">${barsHtml}</div>
+      ${a.comment?`<div style="margin-top:14px;padding:12px 14px;background:var(--bg2);border-radius:var(--rad);font-size:13px;color:var(--ink-m);line-height:1.65;border-left:3px solid var(--border2)">${a.comment}</div>`:''}
+    </div>`;
+  }).join('');
+
+  container.onclick=function(e){
+    const btn=e.target.closest('[data-del-audit]');
+    if(btn){
+      const id=parseInt(btn.dataset.delAudit);
+      DB.audits=DB.audits.filter(a=>a.id!==id);
+      save();renderAudytHistory();
+    }
+  };
+}
+
+renderDash();
+</script>
+</body>
+</html>
